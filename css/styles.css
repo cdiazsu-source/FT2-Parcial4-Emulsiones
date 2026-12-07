@@ -140,3 +140,7 @@ details.termbox-d summary{cursor:pointer;font-weight:700}
 .nemo{border-left:4px solid #8e44ad;background:#f6edfb;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.9rem}
 .nemo ul{margin:6px 0 0 18px;padding:0}
 .nemo li{margin:3px 0}
+
+.intro{border-left:4px solid #2980b9;background:#eaf3fb;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.92rem}
+.intro b:first-child{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.card.q .why ul{margin:4px 0 0 18px;padding:0}

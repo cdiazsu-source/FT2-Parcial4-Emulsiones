@@ -63,14 +63,42 @@
         stp('Parte (c) · Antioxidante', `IY ≈ ${f(iy)} → insaturación media`, 'a mayor IY, mayor riesgo de oxidación y rancidez.', 'sí conviene incluir un antioxidante (p. ej. tocoferol o BHT) y proteger de luz y aire, porque más de la mitad del IY proviene del aceite de almendras.') });
   }
 
-  const vfSol = (e) => e.vf ? e.vf.map((v, i) => `<div class="stp"><h4>Afirmación ${i + 1}: ${v[1] ? 'VERDADERA' : 'FALSA'}</h4><p><b>Enunciado:</b> ${v[0]}</p><p><b>Qué está pasando:</b> ${v[2]}</p><p><b>Interpretación:</b> ${v[1] ? 'Se puede afirmar tal cual.' : 'Hay que corregirla según la explicación.'}</p></div>`).join('') : '';
+
+  const EX = [
+    { intro: 'El <b>índice de yodo (IY)</b> es la cantidad de yodo (g de I₂) que fijan 100 g de una grasa o aceite. Cada doble enlace C=C adiciona una molécula de I₂, así que el IY cuenta los dobles enlaces: a más insaturación, mayor IY. El valor teórico se calcula con el PM y el número de C=C (n): IY = n · 253,81 · 100 / PM.',
+      corr: 'IY = 1 × 253,81 × 100 / 282,47 = 89,85 ≈ 89,9 g I₂/100 g.' },
+    { intro: 'Es el mismo cálculo del IY teórico, ahora con un ácido graso poliinsaturado: el linoleico tiene dos dobles enlaces (n = 2) y un PM un poco menor.',
+      corr: 'IY = 2 × 253,81 × 100 / 280,45 = 181,0 g I₂/100 g.' },
+    { intro: 'El IY de una mezcla se calcula como promedio ponderado por masa: cada ingrediente aporta su IY multiplicado por su masa, dividido entre la masa total. Sirve para estimar el riesgo de oxidación de toda la fase oleosa.',
+      corr: 'IY = (60·80 + 40·35)/100 = 62,0 g I₂/100 g.' },
+    { intro: 'El <b>método de Wijs</b> mide el IY en el laboratorio: se agrega un exceso de yodo (cloruro de yodo) a la muestra y se titula con tiosulfato lo que no reaccionó. Un ensayo en blanco (sin muestra) indica cuánto yodo había; la diferencia es lo que la muestra fijó. IY = (B − V) · N · 12,69 / m.',
+      corr: 'IY = (30 − 20) × 0,1 × 12,69 / 0,25 = 50,76 ≈ 50,8 g I₂/100 g.' },
+    { intro: 'El IY se puede convertir a moles de dobles enlaces: como 1 mol de I₂ (253,81 g) se adiciona a 1 mol de C=C, mol C=C = IY / 253,81 (por cada 100 g de muestra).',
+      corr: 'mol C=C / 100 g = 90 / 253,81 = 0,355 mol.' },
+    { intro: 'Repaso de ideas centrales del IY: qué mide, sus unidades, cómo se promedia en una mezcla, el método de Wijs y la relación con los dobles enlaces.' },
+    { intro: 'El ácido esteárico comercial es una mezcla de esteárico, palmítico y algo de oleico (insaturado). Los grados X, XX y XXX indican el prensado: menos oleico, menor IY y más estabilidad.',
+      corr: 'IY = 6,5 está en el rango 5–8, que corresponde al tipo XX.' },
+    { intro: 'Caso completo: IY de una fase oleosa con tres ingredientes, conversión a moles de C=C y decisión sobre un antioxidante según el riesgo de oxidación.' }
+  ];
+  const VFX = [
+    '«Falsa» ignoraría que cada C=C es un punto reactivo para el oxígeno: más dobles enlaces, más sitios que se pueden oxidar.',
+    '«Verdadera» sería correcta solo si el ácido esteárico tuviera dobles enlaces; es saturado, sin C=C (IY ≈ 0).',
+    '«Falsa» negaría la definición: el IY se expresa en g de I₂ por 100 g de muestra.',
+    '«Verdadera» promediaría sin considerar cuánto pesa cada ingrediente; el que está en mayor cantidad debe contar más.',
+    '«Falsa» contradiría la lógica del método: la muestra fija yodo, queda menos para titular con tiosulfato y por eso gasta menos que el blanco.',
+    '«Verdadera» confunde IY (insaturación, g I₂/100 g) con IA (ácidos libres, mg KOH/g): miden cosas distintas y tienen unidades distintas.',
+    '«Falsa» negaría la estequiometría 1:1 entre C=C e I₂, que es la base de todos los cálculos del IY.'
+  ];
+  list.forEach((e, i) => Object.assign(e, EX[i] || {}));
+  list.forEach((e) => { if (e.vf) e.vf.forEach((v, k) => { v[3] = VFX[k]; }); });
+  const vfSol = (e) => e.vf ? e.vf.map((v, i) => `<div class="stp"><h4>Afirmación ${i + 1}: ${v[1] ? 'VERDADERA' : 'FALSA'}</h4><p><b>Enunciado:</b> ${v[0]}</p><p><b>Por qué es ${v[1] ? 'verdadera' : 'falsa'}:</b> ${v[2]}</p><p><b>Por qué no la otra opción:</b> ${v[3] || ''}</p><p><b>Interpretación:</b> ${v[1] ? 'Se puede afirmar tal cual.' : 'Hay que corregirla según la explicación.'}</p></div>`).join('') : '';
   let done = 0, ok = 0; const root = $('#exy-list');
   const upd = () => { $('#exy-sc').textContent = `${ok} / ${done} (de ${list.length})`; $('#exy-bar').style.width = done / list.length * 100 + '%'; };
   function render() {
     root.innerHTML = ''; done = 0; ok = 0; upd();
     list.forEach((e, i) => {
       const el = document.createElement('div'); el.className = 'card';
-      el.innerHTML = `<span class="tag">Ejercicio ${i + 1} · ${e.tipo}</span><p style="margin-top:0">${e.q}</p><div class="opts"></div><div class="exres"></div><div style="margin-top:10px"><button class="ghost sbtn">📖 Ver paso a paso (detallado, con unidades)</button></div><div class="sbox" hidden><h3 style="margin-top:14px">Solución paso a paso</h3><div class="steps">${e.sol || e.solHtml || vfSol(e)}</div></div>`;
+      el.innerHTML = `<span class="tag">Ejercicio ${i + 1} · ${e.tipo}</span><p style="margin-top:0">${e.q}</p><div class="opts"></div><div class="exres"></div><div style="margin-top:10px"><button class="ghost sbtn">📖 Ver paso a paso (detallado, con unidades)</button></div><div class="sbox" hidden>${e.intro ? '<div class="intro"><b>📚 Introducción al tema</b>' + e.intro + '</div>' : ''}<h3 style="margin-top:14px">Solución paso a paso</h3><div class="steps">${e.sol || e.solHtml || vfSol(e)}</div></div>`;
       const res = el.querySelector('.exres'), ob = el.querySelector('.opts'), sb = el.querySelector('.sbox'), sbtn = el.querySelector('.sbtn');
       const openSol = () => { sb.hidden = false; sbtn.textContent = '🔼 Ocultar paso a paso'; };
       sbtn.onclick = () => { sb.hidden = !sb.hidden; sbtn.textContent = sb.hidden ? '📖 Ver paso a paso (detallado, con unidades)' : '🔼 Ocultar paso a paso'; };
@@ -79,13 +107,13 @@
         const arr = e.opts.map((o) => ({ ...o })).sort(() => Math.random() - .5); let ans = false;
         arr.forEach((o, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${'ABCD'[k]})</b> ${o.t}`;
           b.onclick = () => { if (ans) return; ans = true; done++; if (o.ok) { ok++; b.classList.add('right'); } else { b.classList.add('wrong'); [...ob.children].forEach((x, j) => { if (arr[j].ok) x.classList.add('right'); }); }
-            openSol(); res.innerHTML = `<p style="margin-top:12px">${o.ok ? '✅ <b>Correcto.</b>' : '❌ <b>No.</b> La correcta está en verde.'}</p>` + `<h3>Por qué fallan las otras opciones</h3><ul>${arr.filter(x => !x.ok).map(x => `<li><b>${x.t}</b>: ${x.why}</li>`).join('')}</ul>`; upd(); };
+            openSol(); res.innerHTML = `<p style="margin-top:12px">${o.ok ? '✅ <b>Correcto.</b>' : '❌ <b>No.</b> La correcta está en verde.'}</p>` + `<h3>Por qué es correcta la respuesta</h3><p>${e.corr || ''}</p><h3>Por qué fallan las otras opciones</h3><ul>${arr.filter(x => !x.ok).map(x => `<li><b>${x.t}</b>: ${x.why}</li>`).join('')}</ul>`; upd(); };
           ob.appendChild(b); });
       } else if (e.vf) {
         let got = 0, cnt = 0; ob.className = '';
         e.vf.forEach((v) => { const d = document.createElement('div'); d.className = 'q'; d.innerHTML = `<div>${v[0]}</div><div class="opts" style="grid-template-columns:1fr 1fr;max-width:300px"><button>Verdadero</button><button>Falso</button></div><div class="why"></div>`;
           const bs = d.querySelectorAll('button');
-          bs.forEach((b, k) => b.onclick = () => { if (d.dataset.a) return; d.dataset.a = 1; cnt++; const r = (k === 0) === v[1]; if (r) got++; b.classList.add(r ? 'right' : 'wrong'); if (!r) bs[v[1] ? 0 : 1].classList.add('right'); d.querySelector('.why').textContent = v[2];
+          bs.forEach((b, k) => b.onclick = () => { if (d.dataset.a) return; d.dataset.a = 1; cnt++; const r = (k === 0) === v[1]; if (r) got++; b.classList.add(r ? 'right' : 'wrong'); if (!r) bs[v[1] ? 0 : 1].classList.add('right'); d.querySelector('.why').innerHTML = '<b>Por qué es ' + (v[1] ? 'verdadera' : 'falsa') + ':</b> ' + v[2] + (v[3] ? '<br><b>Por qué no la otra opción:</b> ' + v[3] : '');
             if (cnt === e.vf.length) { done++; if (got === cnt) ok++; res.innerHTML = `<p style="margin-top:12px"><b>${got} de ${cnt}</b> correctas.</p>`; upd(); } });
           ob.appendChild(d); });
       } else {

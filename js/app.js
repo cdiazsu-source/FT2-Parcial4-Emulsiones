@@ -201,7 +201,8 @@
       opts.forEach((o, k) => { const b = document.createElement('button'); b.textContent = o;
         b.onclick = () => { if (answered) return; answered = true; done++;
           if (k === correct) { score++; b.classList.add('right'); } else { b.classList.add('wrong'); ob.children[correct].classList.add('right'); }
-          el.querySelector('.why').innerHTML = q.w; upd(); };
+          const xs = q.tf ? (q.x ? '<li><b>' + opts[1 - correct] + ':</b> ' + q.x + '</li>' : '') : (q.x ? opts.map((o2, j) => (j === correct || !q.x[j]) ? '' : '<li><b>' + o2 + ':</b> ' + q.x[j] + '</li>').join('') : '');
+          el.querySelector('.why').innerHTML = (q.i ? '<div class="intro"><b>📚 Introducción al tema</b>' + q.i + '</div>' : '') + '<p><b>✔ Por qué es correcta: ' + opts[correct] + '</b><br>' + q.w + '</p>' + (xs ? '<p style="margin-bottom:2px"><b>✘ Por qué las otras no:</b></p><ul>' + xs + '</ul>' : ''); upd(); };
         ob.appendChild(b); });
       root.appendChild(el);
     });

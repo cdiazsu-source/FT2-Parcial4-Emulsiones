@@ -88,7 +88,37 @@ HLB = 10,02 + 1,72 = ${f(v)}  (adimensional)`, 'los HLB son aditivos: cada aport
       sol: H.steps(s, rows) + `<div class="stp"><h4>Parte (d) · Agua c.s.p.</h4><pre class="calc">m(agua) = 150 − (30 + 9 + 0,3) = 150 − 39,3 = 110,7 g</pre><p><b>Qué está pasando:</b> c.s.p. significa “cantidad suficiente para” completar el lote: se resta del total todo lo demás (fase oleosa, emulsificantes y preservante).</p><p><b>Interpretación:</b> se usan <b>110,7 g de agua</b> para llegar a 150 g.</p></div>` });
   }
 
-  const vfSol = (e) => e.vf ? e.vf.map((v, i) => `<div class="stp"><h4>Afirmación ${i + 1}: ${v[1] ? 'VERDADERA' : 'FALSA'}</h4><p><b>Enunciado:</b> ${v[0]}</p><p><b>Qué está pasando:</b> ${v[2]}</p><p><b>Interpretación:</b> ${v[1] ? 'Se puede afirmar tal cual.' : 'Hay que corregirla: la idea correcta es la explicada arriba.'}</p></div>`).join('') : '';
+  const vfSol = (e) => e.vf ? e.vf.map((v, i) => `<div class="stp"><h4>Afirmación ${i + 1}: ${v[1] ? 'VERDADERA' : 'FALSA'}</h4><p><b>Enunciado:</b> ${v[0]}</p><p><b>Por qué es ${v[1] ? 'verdadera' : 'falsa'}:</b> ${v[2]}</p><p><b>Por qué no la otra opción:</b> ${v[3] || ''}</p><p><b>Interpretación:</b> ${v[1] ? 'Se puede afirmar tal cual.' : 'Hay que corregirla: la idea correcta es la explicada arriba.'}</p></div>`).join('') : '';
+
+  const EX = [
+    { intro: 'El <b>HLB requerido</b> es el HLB que debe tener el emulsificante para emulsionar una fase oleosa concreta. Cada ingrediente graso «pide» su propio valor (distinto en O/W y en W/O); el de la fase oleosa completa es el promedio ponderado por masa. Luego se reparte el emulsificante entre el hidrófilo (Tween 80, HLB 15,0) y el lipófilo (Span 80, HLB 4,3) hasta igualar ese valor.',
+      corr: 'HLB req (O/W) = (12·9 + 8·15 + 5·12 + 15·10) / 40 = 438 / 40 = 10,95 (adimensional). Fracción de Tween 80: x = (10,95 − 4,3)/(15,0 − 4,3) = 0,622, así que 0,622 × 4 g = 2,49 g de Tween 80 y 1,51 g de Span 80.' },
+    { intro: 'Es el mismo cálculo del HLB requerido, pero para una emulsión <b>W/O</b>: ahora cada ingrediente pide su valor de la columna W/O, que es más bajo. Un W/O necesita un emulsificante lipófilo, por eso casi todo será Span 80.',
+      corr: 'HLB req (W/O) = (9·5 + 10·8 + 20·4 + 11·6) / 50 = 271 / 50 = 5,42. x = (5,42 − 4,3)/10,7 = 0,105, así que 0,31 g de Tween 80 y 2,69 g de Span 80 (suman 3 g).' },
+    { intro: 'El método de <b>Davies</b> calcula el HLB sumando contribuciones de grupos: HLB = 7 + Σ(grupos hidrofílicos) − 0,475·n, donde n es el número de grupos CH₃ y CH₂ de la cola. Cabeza polar grande y cola corta dan HLB alto.',
+      corr: 'n = 1 CH₃ + 17 CH₂ = 18; HLB = 7 + 38,7 − 0,475 × 18 = 37,15 ≈ 37,2.' },
+    { intro: 'Cuando mezclas dos tensioactivos, el HLB de la mezcla es el promedio de sus HLB ponderado por la fracción en masa de cada uno. Con un HLB entre 8 y 16 la mezcla favorece emulsiones O/W; entre 3 y 6, W/O.',
+      corr: 'f(Tween 20) = 12/20 = 0,60 y f(Span 80) = 0,40: HLB = 0,60·16,7 + 0,40·4,3 = 11,74, zona O/W.' },
+    { intro: 'Muchas fórmulas vienen en <b>% p/p</b> (g de cada ingrediente por cada 100 g de producto). Antes de calcular hay que convertir cada porcentaje a gramos con la masa del lote: g = % × masa del lote / 100. El HLB requerido sale igual, pero los gramos de cada tensioactivo dependen del lote.',
+      corr: 'Gramos: 40 + 10 + 7,5 de fase oleosa y 12,5 g de emulsificante (5 % de 250 g). HLB req = 582,5 / 57,5 = 10,13; x = 0,545; 6,81 g de Tween 80 y 5,69 g de Span 80.' },
+    { intro: 'Estas afirmaciones repasan las ideas clave del HLB requerido: de qué depende, qué ingredientes cuentan, qué significa que x salga negativa y qué valores alcanza una mezcla de tensioactivos.' },
+    { intro: 'El HLB requerido de W/O es bajo (los ingredientes pesados piden valores de 4 a 6). Si el HLB requerido cae por debajo del HLB del tensioactivo lipófilo más bajo de la pareja, la fracción x del hidrófilo sale negativa: esa pareja no sirve y hay que cambiar de tensioactivo.',
+      corr: 'HLB req (W/O) = (15·5 + 50·4)/65 = 4,23. x = (4,23 − 4,3)/(15 − 4,3) = −0,006: negativa, es decir, ni con 0 g de Tween 80 se logra tan poco HLB. Se usa Span 80 solo o un lipófilo de HLB menor.' },
+    { intro: 'Aquí el problema es al revés: ya tienes los tensioactivos y buscas la fase oleosa que mejor emulsionan. La mezcla rinde más cuando su HLB coincide con el HLB requerido de la fase oleosa.',
+      corr: 'HLB mezcla = 0,40·15 + 0,60·4,3 = 8,58. La cera de abejas pide 9, la diferencia más pequeña (0,42).' },
+    { intro: 'Es un caso completo: convertir % p/p a gramos, calcular el HLB requerido, la fracción del hidrófilo, los gramos de cada tensioactivo y completar con agua (c.s.p.).' }
+  ];
+  const VFX = [
+    '«Verdadera» sería correcta solo si el HLB requerido cambiara con el tensioactivo, pero es una propiedad de la fase oleosa; los tensioactivos se eligen después para igualar ese valor.',
+    '«Verdadera» incluiría agua y preservante, pero ellos no «piden» HLB: solo los ingredientes grasos entran en el promedio.',
+    '«Falsa» contradiría a Bancroft: un emulsificante soluble en aceite hace que el aceite sea la fase continua (W/O), y esos emulsificantes tienen HLB bajo.',
+    '«Falsa» olvidaría que x < 0 implicaría una masa negativa de tensioactivo hidrófilo, lo cual es imposible.',
+    '«Verdadera» ignora que una mezcla queda siempre entre el HLB de sus componentes (4,3 y 15,0). Para 18 haría falta otro tensioactivo más hidrófilo.',
+    '«Falsa» negaría la propiedad en que se basa todo el método: los HLB son aditivos.',
+    '«Falsa» no es correcta porque el numerador (g · HLB) entre la masa (g) deja un número puro: el HLB no tiene unidades.'
+  ];
+  list.forEach((e, i) => Object.assign(e, EX[i] || {}));
+  list.forEach((e) => { if (e.vf) e.vf.forEach((v, k) => { v[3] = VFX[k]; }); });
   /* ---------- render ---------- */
   let done = 0, ok = 0;
   const root = $('#ex-list');
@@ -97,7 +127,7 @@ HLB = 10,02 + 1,72 = ${f(v)}  (adimensional)`, 'los HLB son aditivos: cada aport
     root.innerHTML = ''; done = 0; ok = 0; upd();
     list.forEach((e, i) => {
       const el = document.createElement('div'); el.className = 'card';
-      el.innerHTML = `<span class="tag">Ejercicio ${i + 1} · ${e.tipo}</span><p style="margin-top:0">${e.q}</p>${e.html || ''}<div class="opts"></div><div class="exres"></div><div style="margin-top:10px"><button class="ghost sbtn">📖 Ver paso a paso (detallado, con unidades)</button></div><div class="sbox" hidden><h3 style="margin-top:14px">Solución paso a paso</h3><div class="steps">${e.sol || e.solHtml || vfSol(e)}</div></div>`;
+      el.innerHTML = `<span class="tag">Ejercicio ${i + 1} · ${e.tipo}</span><p style="margin-top:0">${e.q}</p>${e.html || ''}<div class="opts"></div><div class="exres"></div><div style="margin-top:10px"><button class="ghost sbtn">📖 Ver paso a paso (detallado, con unidades)</button></div><div class="sbox" hidden>${e.intro ? '<div class="intro"><b>📚 Introducción al tema</b>' + e.intro + '</div>' : ''}<h3 style="margin-top:14px">Solución paso a paso</h3><div class="steps">${e.sol || e.solHtml || vfSol(e)}</div></div>`;
       const res = el.querySelector('.exres'), ob = el.querySelector('.opts'), sb = el.querySelector('.sbox'), sbtn = el.querySelector('.sbtn');
       const openSol = () => { sb.hidden = false; sbtn.textContent = '🔼 Ocultar paso a paso'; };
       sbtn.onclick = () => { sb.hidden = !sb.hidden; sbtn.textContent = sb.hidden ? '📖 Ver paso a paso (detallado, con unidades)' : '🔼 Ocultar paso a paso'; };
@@ -108,13 +138,13 @@ HLB = 10,02 + 1,72 = ${f(v)}  (adimensional)`, 'los HLB son aditivos: cada aport
           b.onclick = () => { if (answered) return; answered = true; done++; if (o.ok) { ok++; b.classList.add('right'); } else { b.classList.add('wrong'); [...ob.children].forEach((x, j) => { if (arr[j].ok) x.classList.add('right'); }); }
             const wrongs = arr.filter(x => !x.ok).map(x => `<li><b>${x.t}</b>: ${x.why}</li>`).join('');
             res.innerHTML = `<p style="margin-top:12px">${o.ok ? '✅ <b>Correcto.</b>' : '❌ <b>No.</b> La respuesta correcta está marcada en verde.'}</p>`; showSol();
-            res.innerHTML += `<h3>Por qué fallan las otras opciones</h3><ul>${wrongs}</ul>`; upd(); };
+            res.innerHTML += `<h3>Por qué es correcta la respuesta</h3><p>${e.corr || ''}</p><h3>Por qué fallan las otras opciones</h3><ul>${wrongs}</ul>`; upd(); };
           ob.appendChild(b); });
       } else if (e.vf) {
         let got = 0, cnt = 0;
         e.vf.forEach((v) => { const d = document.createElement('div'); d.className = 'q'; d.innerHTML = `<div>${v[0]}</div><div class="opts" style="grid-template-columns:1fr 1fr;max-width:300px"><button>Verdadero</button><button>Falso</button></div><div class="why"></div>`;
           const bs = d.querySelectorAll('button');
-          bs.forEach((b, k) => b.onclick = () => { if (d.dataset.a) return; d.dataset.a = 1; cnt++; const right = (k === 0) === v[1]; if (right) got++; b.classList.add(right ? 'right' : 'wrong'); if (!right) bs[v[1] ? 0 : 1].classList.add('right'); d.querySelector('.why').textContent = v[2];
+          bs.forEach((b, k) => b.onclick = () => { if (d.dataset.a) return; d.dataset.a = 1; cnt++; const right = (k === 0) === v[1]; if (right) got++; b.classList.add(right ? 'right' : 'wrong'); if (!right) bs[v[1] ? 0 : 1].classList.add('right'); d.querySelector('.why').innerHTML = '<b>Por qué es ' + (v[1] ? 'verdadera' : 'falsa') + ':</b> ' + v[2] + (v[3] ? '<br><b>Por qué no la otra opción:</b> ' + v[3] : '');
             if (cnt === e.vf.length) { done++; if (got === cnt) ok++; res.innerHTML = `<p style="margin-top:12px"><b>${got} de ${cnt}</b> correctas.</p>`; upd(); } });
           ob.appendChild(d); });
         ob.className = '';
