@@ -150,7 +150,7 @@ window.termsHTML = function (key, withTitle) {
   const d = window.TERMS[key]; if (!d) return '';
   return '<div class="termbox">' + (withTitle ? '<div class="tt">' + d.f + '</div>' : '') +
     '<table class="terms"><thead><tr><th>Símbolo</th><th>Qué es</th><th>Unidad</th></tr></thead><tbody>' +
-    d.t.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table></div>';
+    d.t.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table>' + (d.n ? '<div class="nemo">' + d.n + '</div>' : '') + '</div>';
 };
 window.termsFor = function (titulo) { const m = window.TERMS_BY_TITLE.find(x => x[0].test(titulo)); return m ? window.termsHTML(m[1]) : ''; };
 
@@ -185,3 +185,15 @@ DATA.flash.push(
   ['¿TEA o bórax?','TEA/NaOH/KOH: vanishing cream (ácido esteárico, O/W) y, la TEA, gel de carbómero. Bórax: cold cream (cera de abejas, W/O); su equivalente es PM/2 y no se mezcla con glicerina.'],
   ['Factor base ↔ KOH-equivalente','mg de base = mg de acidez (como KOH) × PM_eq / 56. NaOH 0,71; KOH 1,00; TEA 2,66–2,68; bórax 3,4.']
 );
+
+/* ---- Nemotecnias (se muestran bajo la leyenda de la fórmula, en todo el sitio) ---- */
+window.TERMS.xfrac.n = '<b>🧠 Nemotecnia: «PIDO A, RESTO B»</b><ul>' +
+  '<li><b>A = Alto, B = Bajo.</b> A es el tensioactivo de HLB <u>mayor</u> (hidrófilo, p. ej. Tween 80 = 15,0); B es el de HLB <u>menor</u> (lipófilo, p. ej. Span 80 = 4,3).</li>' +
+  '<li><b>Pido la fracción de A → resto B.</b> El que <u>no</u> pides es el que se resta, <u>arriba y abajo</u>: <code>(req − B) / (A − B)</code>. Ni A ni req se restan solos.</li>' +
+  '<li><b>Léelo como frase:</b> «<i>Del B al requerido, entre del B al A</i>» = distancia hasta el objetivo ÷ distancia total entre los dos tensioactivos.</li>' +
+  '<li><b>Arriba</b> siempre está el HLB <b>requerido</b>; <b>abajo</b>, «grande − chico» (A − B), por eso nunca sale negativo.</li>' +
+  '<li><b>Prueba de 5 segundos:</b> si req = HLB de B → x = 0 (nada de A); si req = HLB de A → x = 1 (todo A). Si no se cumple, cambiaste una letra.</li></ul>';
+window.TERMS.cruz.n = '<b>🧠 Nemotecnia: «CADA UNO SE QUEDA CON LA RESTA DEL OTRO»</b><ul>' +
+  '<li><b>Partes de A = req − B</b> (la resta que <u>no</u> lleva A) y <b>partes de B = A − req</b> (la resta que <u>no</u> lleva B).</li>' +
+  '<li>Es la misma regla «pido A, resto B» del paso de la fracción: x = partes de A ÷ total.</li>' +
+  '<li>Si alguna resta sale negativa, el HLB requerido está fuera del intervalo B–A: esa pareja no sirve.</li></ul>';

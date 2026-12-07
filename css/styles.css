@@ -136,3 +136,7 @@ table.terms th{background:#e6eefb;font-size:.75rem;text-transform:uppercase;lett
 table.terms td:first-child{white-space:nowrap;color:var(--accent)}
 details.termbox-d{margin-top:16px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:12px;padding:10px 16px}
 details.termbox-d summary{cursor:pointer;font-weight:700}
+
+.nemo{border-left:4px solid #8e44ad;background:#f6edfb;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.9rem}
+.nemo ul{margin:6px 0 0 18px;padding:0}
+.nemo li{margin:3px 0}
