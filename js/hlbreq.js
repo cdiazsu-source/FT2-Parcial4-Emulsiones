@@ -173,5 +173,5 @@
 
   // estado inicial: caso 1
   cases[0].rows.forEach(addRow); calc();
-  window.HLBREQ = { solve };
+  window.HLBREQ = { solve, steps, cross, emu, f };
 })();
