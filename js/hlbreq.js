@@ -34,7 +34,7 @@
   }
   const nm = (e) => e.n.split(' (')[0];
   const zone = (v) => v < 3 ? 'la zona de los antiespumantes (muy lipófilo)' : v < 6 ? 'la zona de los emulsificantes W/O (3–6)' : v < 8 ? 'la zona intermedia entre W/O y O/W' : v <= 16 ? 'la zona de los emulsificantes O/W (8–16)' : 'la zona de los solubilizantes (muy hidrófilo)';
-  const blk = (n, titulo, calc, que, interp) => `<div class="stp"><h4>${n} · ${titulo}</h4><pre class="calc">${calc}</pre><p><b>Qué está pasando:</b> ${que}</p><p><b>Interpretación:</b> ${interp}</p></div>`;
+  const blk = (n, titulo, calc, que, interp) => `<div class="stp"><h4>${n} · ${titulo}</h4><pre class="calc">${calc}</pre>${termsFor(titulo)}<p><b>Qué está pasando:</b> ${que}</p><p><b>Interpretación:</b> ${interp}</p></div>`;
   function steps(s, rows) {
     const t = s.type === 'ow' ? 'O/W' : 'W/O', other = s.type === 'ow' ? 'W/O' : 'O/W';
     const used = rows.filter(r => (s.type === 'ow' ? r.ow : r.wo) != null && r.g > 0);

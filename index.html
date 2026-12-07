@@ -17,6 +17,8 @@
   <a href="#hlbreq"><span>🧮</span>HLB requerido</a>
   <a href="#estabilidad"><span>🧪</span>Estabilidad</a>
   <a href="#jabon"><span>🧼</span>Jabón in situ y cálculos</a>
+  <a href="#neutralizantes"><span>⚗️</span>TEA, bórax, NaOH…</a>
+  <a href="#yodo"><span>🫒</span>Índice de yodo</a>
   <a href="#semisolidos"><span>🧴</span>Semisólidos</a>
   <a href="#geles"><span>🕸️</span>Geles</a>
   <a href="#moleculas"><span>🔬</span>Moléculas 3D</a>
@@ -52,6 +54,7 @@
     <div><b>PEG 200 / 1500 / 4000</b>Líquido / semisólido / sólido</div>
     <div><b>Complejo hidrotrópico 46 °C</b>Ungüento hidrófilo, enfriar lento</div>
   </div>
+  <details class="termbox-d"><summary>Qué significa cada símbolo, con sus unidades</summary><div class="terms" data-t="dw,area,stokes,davies,mezcla,req,xfrac,gramos,alcali,borax,nagua" data-titles="1"></div></details>
 </div></section>
 
 <!-- GRAN IDEA (scrollytelling) -->
@@ -106,7 +109,7 @@
   <div class="grid g2">
     <div class="card">
       <h3>Área y trabajo de emulsificación</h3>
-      <div class="tech"><b>Técnica</b><code>A = 3·V<sub>d</sub>/r</code> · <code>ΔW = γ·ΔA</code>. Menor gota ⇒ mucha más área ⇒ más emulsificante necesario.</div>
+      <div class="tech"><b>Técnica</b><code>A = 3·V<sub>d</sub>/r</code> · <code>ΔW = γ·ΔA</code>. Menor gota ⇒ mucha más área ⇒ más emulsificante necesario.</div><div class="terms" data-t="area,dw" data-titles="1"></div>
       <label>Volumen de fase dispersa (cm³)</label><input id="a-v" type="number" value="100">
       <label>Radio de gota: <b id="a-rl">10</b> µm</label><input id="a-r" type="range" min="0.2" max="50" step="0.1" value="10">
       <label>Tensión interfacial γ (mN/m)</label><input id="a-g" type="number" value="25">
@@ -115,7 +118,7 @@
     </div>
     <div class="card">
       <h3>Stokes: ¿a qué velocidad sube o baja la gota?</h3>
-      <div class="analogy"><b>Analogía</b>Burbujas en un refresco: las grandes suben rápido; en miel, casi no se mueven.</div>
+      <div class="analogy"><b>Analogía</b>Burbujas en un refresco: las grandes suben rápido; en miel, casi no se mueven.</div><div class="tech"><b>Técnica</b><code>v = 2·r²·Δρ·g / (9·η)</code>. v &lt; 0: la gota sube (cremado); v &gt; 0: baja (sedimentación).</div><div class="terms" data-t="stokes"></div>
       <div class="row"><div><label>Radio (µm)</label><input id="s-r" type="number" value="5"></div><div><label>Δρ = ρ<sub>int</sub> − ρ<sub>ext</sub> (g/mL)</label><input id="s-d" type="number" step="0.01" value="-0.1"></div><div><label>Viscosidad η (poise)</label><input id="s-e" type="number" step="0.01" value="0.01"></div></div>
       <div class="out" id="s-out"></div>
       <svg id="s-svg" viewBox="0 0 300 150" style="width:100%;background:var(--water-l);border-radius:10px"></svg>
@@ -134,14 +137,14 @@
 
   <div class="grid g2" style="margin-top:20px">
     <div class="card"><h3>1 · Davies: HLB de una molécula</h3>
-      <div class="tech"><b>Técnica</b><code>HLB = 7 + Σ(hidrofílicos) − 0,475·n(CH, CH₂, CH₃)</code></div>
+      <div class="tech"><b>Técnica</b><code>HLB = 7 + Σ(hidrofílicos) − 0,475·n(CH, CH₂, CH₃)</code></div><div class="terms" data-t="davies"></div>
       <div class="chips" id="dv-pre"></div>
       <div class="row"><div><label>Σ grupos hidrofílicos</label><input id="dv-h" type="number" step="0.1" value="38.7"></div><div><label>N.º de grupos CH/CH₂/CH₃</label><input id="dv-n" type="number" value="12"></div></div>
       <div class="steps" id="dv-out"></div>
       <div class="trap"><b>Por confirmar</b>Cetiltrimetilamonio: en clase 4 + 11 = 15 grupos → 21,9 (pregúntale a la profesora si se cuentan los 16 carbonos).</div>
     </div>
     <div class="card"><h3>2 · Mezcla Tween 80 / Span 80</h3>
-      <div class="tech"><b>Técnica</b>Los HLB son aditivos: <code>HLB = f₁·HLB₁ + f₂·HLB₂</code></div>
+      <div class="tech"><b>Técnica</b>Los HLB son aditivos: <code>HLB = f₁·HLB₁ + f₂·HLB₂</code></div><div class="terms" data-t="mezcla"></div>
       <label>% Tween 80 (HLB 15,0): <b id="mx-l">30</b> % · resto Span 80 (HLB 4,3)</label><input id="mx" type="range" min="0" max="100" value="30">
       <div class="steps" id="mx-out"></div>
       <div class="analogy"><b>Analogía</b>Mezclar café fuerte y leche: la proporción decide el sabor intermedio.</div>
@@ -152,7 +155,7 @@
     <p>Solo cuentan los componentes <b>grasos</b>. Edita los datos (cargado: ejercicio del banco).</p>
     <table><thead><tr><th>Componente</th><th>g</th><th>HLB req. O/W</th><th>HLB req. W/O</th></tr></thead><tbody id="rq-body"></tbody></table>
     <div class="row" style="margin-top:8px"><div><label>Emulsificante total (g)</label><input id="rq-e" type="number" value="3"></div><div><label>Tipo</label><select id="rq-t"><option value="ow">O/W</option><option value="wo">W/O</option></select></div><div style="flex:0 0 auto"><button id="rq-add" class="ghost">+ fila</button></div></div>
-    <div class="out" id="rq-out"></div>
+    <div class="out" id="rq-out"></div><div class="terms" data-t="req,xfrac,gramos" data-titles="1"></div>
   </div>
   <div class="grid g3" style="margin-top:16px">
     <div class="card"><h3>Tensioactivo</h3><p>Película <b>monomolecular</b>, fina, flexible y condensada. Baja γ. Iónicos: repulsión de cargas, sensibles a ácidos, bases y cationes.</p></div>
@@ -199,7 +202,7 @@
       <li><b>Promedio ponderado:</b> <code>HLB<sub>req</sub> = Σ(mᵢ·HLB<sub>req,i</sub>) / Σmᵢ</code> (adimensional).</li>
       <li><b>Fracción del tensioactivo hidrófilo (A):</b> <code>x = (HLB<sub>req</sub> − HLB<sub>B</sub>) / (HLB<sub>A</sub> − HLB<sub>B</sub>)</code> (adimensional, entre 0 y 1).</li>
       <li><b>Gramos:</b> <code>m<sub>A</sub> = x · m<sub>E</sub></code> y <code>m<sub>B</sub> = m<sub>E</sub> − m<sub>A</sub></code>, en <b>g</b>. Verifica: <code>(m<sub>A</sub>·HLB<sub>A</sub> + m<sub>B</sub>·HLB<sub>B</sub>) / m<sub>E</sub> = HLB<sub>req</sub></code>.</li>
-    </ol>
+    </ol><div class="terms" data-t="req,xfrac,gramos,verif" data-titles="1"></div>
     <div class="trap"><b>Condición</b>El HLB requerido debe quedar <b>entre</b> el HLB de B y el de A. Si queda fuera, esa pareja no sirve: cambia de tensioactivo (el cálculo da x &lt; 0 o x &gt; 1).</div>
   </div>
 
@@ -208,13 +211,13 @@
       <p>Planteas que el HLB de la mezcla es el requerido y despejas <b>x</b>:</p>
       <div class="out">HLB<sub>A</sub>·x + HLB<sub>B</sub>·(1 − x) = HLB<sub>req</sub>
 (HLB<sub>A</sub> − HLB<sub>B</sub>)·x = HLB<sub>req</sub> − HLB<sub>B</sub>
-x = (HLB<sub>req</sub> − HLB<sub>B</sub>) / (HLB<sub>A</sub> − HLB<sub>B</sub>)</div></div>
+x = (HLB<sub>req</sub> − HLB<sub>B</sub>) / (HLB<sub>A</sub> − HLB<sub>B</sub>)</div><div class="terms" data-t="mixalg"></div></div>
     <div class="card"><h3>Método B · Regla de la cruz (Pearson)</h3>
       <p>Resta en diagonal, siempre el mayor menos el menor, y obtienes <b>partes</b> de cada tensioactivo:</p>
       <div class="out">partes de A = HLB<sub>req</sub> − HLB<sub>B</sub>
 partes de B = HLB<sub>A</sub> − HLB<sub>req</sub>
 total de partes = HLB<sub>A</sub> − HLB<sub>B</sub>
-x = partes de A / total</div>
+x = partes de A / total</div><div class="terms" data-t="cruz"></div>
       <p style="font-size:.88rem;color:var(--mute)">Es el mismo resultado que el álgebra. El calculador de abajo dibuja la cruz con tus datos.</p></div>
   </div>
 
@@ -294,7 +297,7 @@ Verificación: (mA·HLB A + mB·HLB B)/mE = ___ ✓</div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h3>Álcali para jabón in situ</h3>
-      <div class="tech"><b>Técnica</b><code>mmol = g ácido saponificado × IA / 56</code> · reacción 1:1 · <code>mg = mmol × PM</code></div>
+      <div class="tech"><b>Técnica</b><code>mmol = g ácido saponificado × IA / 56</code> · reacción 1:1 · <code>mg = mmol × PM</code></div><div class="terms" data-t="alcali"></div>
       <div class="row"><div><label>Ácido esteárico total (g)</label><input id="al-g" type="number" value="20"></div><div><label>% saponificado</label><input id="al-p" type="number" value="20"></div><div><label>IA (mg KOH/g)</label><input id="al-ia" type="number" value="210"></div></div>
       <div class="row"><div><label>Partes NaOH</label><input id="al-a" type="number" value="1"></div><div><label>Partes KOH</label><input id="al-b" type="number" value="0"></div><div><label>Partes TEA</label><input id="al-c" type="number" value="3"></div></div>
       <div class="row"><div><label>PM TEA</label><input id="al-pt" type="number" value="150"></div></div>
@@ -303,7 +306,7 @@ Verificación: (mA·HLB A + mB·HLB B)/mE = ___ ✓</div></div>
       <p style="font-size:.85rem;color:var(--mute)">Por confirmar: PM de TEA 140 (diapositiva) o 149,2. Con 150 el banco da 1 687 mg.</p>
     </div>
     <div class="card"><h3>Bórax para cold cream</h3>
-      <div class="tech"><b>Técnica</b><code>m<sub>bórax</sub> = (g cera × IA / 56,1) × PM/2</code>. Equivalente = PM/2 porque libera 2 NaOH.</div>
+      <div class="tech"><b>Técnica</b><code>m<sub>bórax</sub> = (g cera × IA / 56,1) × PM/2</code>. Equivalente = PM/2 porque libera 2 NaOH.</div><div class="terms" data-t="borax"></div>
       <div class="row"><div><label>Cera de abejas (g)</label><input id="bx-g" type="number" value="15"></div><div><label>IA cera (18–24)</label><input id="bx-ia" type="number" value="20"></div><div><label>PM bórax·10H₂O</label><input id="bx-pm" type="number" value="381.4"></div></div>
       <div class="steps" id="bx-out"></div>
       <h3 style="margin-top:18px">Índices</h3>
@@ -312,6 +315,182 @@ Verificación: (mA·HLB A + mB·HLB B)/mE = ___ ✓</div></div>
   </div>
   <div class="card" style="margin-top:16px"><h3>Funciones de los ingredientes (se repite en el parcial)</h3>
     <table><thead><tr><th>Ingrediente</th><th>Función</th></tr></thead><tbody id="fn-body"></tbody></table></div>
+</section>
+
+<!-- NEUTRALIZANTES -->
+<section class="sec" id="neutralizantes">
+  <span class="tag">Jabón in situ · desde cero</span>
+  <h2>TEA, bórax, NaOH y KOH: ¿cuál uso y cuándo?</h2>
+  <p class="lead">Aquí no se da nada por sabido. Primero para qué se necesita una base, luego qué es cada una, y al final una regla para elegir y los cálculos con factores de conversión.</p>
+
+  <div class="card"><h3>0 · La idea de fondo: ¿para qué neutralizar?</h3>
+    <p><b>Neutralizar</b> es hacer reaccionar un <b>ácido</b> con una <b>base</b> para obtener una <b>sal</b> y agua. Con un ácido graso la sal se llama <b>jabón</b>.</p>
+    <div class="out">ácido esteárico + base  →  estearato (jabón) + agua
+R–COOH      + NaOH  →  R–COO⁻ Na⁺   + H₂O</div>
+    <div class="tech"><b>Técnica</b>El <b>ácido esteárico</b> tiene una cola grasa larga (lipófila) y un grupo –COOH. Al neutralizarlo, el –COOH pasa a –COO⁻ (carboxilato), que es <b>cargado e hidrófilo</b>. Resultado: una molécula con <b>cabeza hidrófila + cola lipófila</b>, es decir, un <b>tensioactivo aniónico</b>. Se forma <i>dentro</i> de la preparación, por eso se llama <b>jabón in situ</b> (in situ = en el lugar).</div>
+    <div class="analogy"><b>Analogía</b>El ácido esteárico es una persona que solo sabe estar en el aceite. La base le “pone una chaqueta mojable” (la carga): ahora puede pararse en el borde entre el aceite y el agua y hacer de anfitrión. Si le pones la chaqueta a <i>toda</i> la persona, se disuelve en el agua; por eso solo se neutraliza una parte (10–30 %) y el resto sigue siendo aceite.</div>
+    <p><b>Segundo uso de una base:</b> en un <b>gel de carbómero</b> la base no hace jabón, sino que <b>carga el polímero</b> para que se estire y gelifique (ver sección «Geles»).</p>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>1 · Qué es cada una</h3>
+    <table><thead><tr><th>Base</th><th>Qué es</th><th>PM (g/mol)</th><th>Qué hace en la crema</th></tr></thead><tbody>
+      <tr><td><b>NaOH</b> (hidróxido de sodio)</td><td>Base <b>fuerte</b>, sólido. Libera Na⁺ y OH⁻ por completo en agua.</td><td>40,00</td><td>Estearato de <b>sodio</b>: crema <b>más consistente (dura)</b>, pH ≈ 8,2, más aspecto «tizado».</td></tr>
+      <tr><td><b>KOH</b> (hidróxido de potasio)</td><td>Base <b>fuerte</b>, sólido.</td><td>56,11</td><td>Estearato de <b>potasio</b>: crema <b>más fluida</b>, pH ≈ 7,7, menos tizado.</td></tr>
+      <tr><td><b>TEA</b> (trietanolamina)</td><td>Base <b>débil orgánica</b> (una amina con tres grupos –OH), <b>líquido viscoso</b>.</td><td>149,2 (150 en clase; 140 en una diapositiva)</td><td>Estearato de <b>trietanolamina</b>: jabón <b>suave</b>, crema blanda. En el banco se usa mezclada con NaOH.</td></tr>
+      <tr><td><b>Morfolina</b></td><td>Otra amina débil (alternativa a la TEA).</td><td>87,1</td><td>Lo mismo que TEA: base orgánica para el jabón de la vanishing cream.</td></tr>
+      <tr><td><b>Bórax</b> (tetraborato de sodio decahidratado)</td><td><b>Sal</b>, no es una base directa: al disolverse en agua <b>libera NaOH</b> poco a poco (y ácido bórico).</td><td>381,4 (equivalente = PM/2 = 190,7)</td><td>Se usa en la <b>cold cream</b> para neutralizar los ácidos libres de la cera de abejas.</td></tr>
+    </tbody></table>
+    <div class="trap"><b>Idea clave</b><b>Bórax no es “otra base más”: es una fuente de NaOH controlada.</b> Un mol de bórax libera 2 NaOH, por eso su peso equivalente es PM/2. Con NaOH, KOH o TEA el equivalente es igual al PM (liberan 1 base por molécula).</div>
+    <div class="out">Na₂B₄O₇ + 3 H₂O → 2 NaBO₂ + 2 H₃BO₃
+2 NaBO₂ + 4 H₂O → 2 NaOH + 2 H₃BO₃
+Na₂B₄O₇·10H₂O  ⇒  2 NaOH + 4 H₃BO₃ (neto)  ⇒  equivalente = PM / 2</div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>2 · ¿Cuál uso? Regla de decisión</h3>
+    <table><thead><tr><th>Si tienes…</th><th>Usas</th><th>Por qué</th></tr></thead><tbody>
+      <tr><td><b>Vanishing cream</b> (O/W) con <b>ácido esteárico</b></td><td>NaOH, KOH, TEA o morfolina (a veces mezclados)</td><td>Los jabones <b>monovalentes</b> (Na⁺, K⁺, TEA⁺) dan emulsiones <b>O/W</b>. Eliges la base según la consistencia, el pH y el perlado que quieras (tabla de abajo).</td></tr>
+      <tr><td><b>Cold cream</b> (W/O) con <b>cera de abejas</b></td><td><b>Bórax</b></td><td>La cera trae pocos ácidos libres (IA ≈ 18–24). El bórax los neutraliza y forma <b>cerotato de sodio</b>, un coemulsificante en baja proporción. Como la fase oleosa es mucha, la emulsión queda W/O.</td></tr>
+      <tr><td><b>Gel de carbómero</b></td><td><b>TEA</b> (la práctica) o bórax (según tus notas)</td><td>No hace jabón: <b>sube el pH</b> para ionizar el polímero ácido y que se desenrolle.</td></tr>
+      <tr><td><b>Ungüento hidrófilo</b></td><td><b>Ninguna</b></td><td>No es jabón in situ: su emulsificante (lauril sulfato de sodio) viene ya hecho y forma un complejo hidrotrópico con el alcohol cetílico.</td></tr>
+      <tr><td>Bases de <b>PEG</b>, oleaginosas, de absorción</td><td><b>Ninguna</b></td><td>No hay ácido que neutralizar.</td></tr>
+    </tbody></table>
+    <div class="trap"><b>Por confirmar</b>En tus notas dice «el carbómero siempre requiere aumentar el pH; usar bórax con éste», pero en la práctica 10 se usa <b>TEA</b>. Pregúntale a la profesora cuál se espera en el parcial.</div>
+    <h3 style="margin-top:16px">🎯 Pruébalo: ¿qué base uso?</h3>
+    <div class="row"><div><label>Tengo…</label><select id="nb-sel">
+      <option value="vc">Vanishing cream (ácido esteárico, O/W)</option>
+      <option value="cc">Cold cream (cera de abejas, W/O)</option>
+      <option value="cb">Gel de carbómero</option>
+      <option value="uh">Ungüento hidrófilo</option>
+      <option value="peg">Base de PEG / oleaginosa</option></select></div>
+      <div><label>Quiero…</label><select id="nb-opt"><option value="">(no aplica)</option><option value="dura">Crema consistente</option><option value="fluida">Crema fluida</option><option value="suave">Crema suave, pH más bajo</option></select></div></div>
+    <div class="steps" id="nb-out"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>3 · Comparación para la vanishing cream</h3>
+    <table><thead><tr><th>Jabón</th><th>Consistencia</th><th>pH</th><th>Aspecto</th></tr></thead><tbody>
+      <tr><td>Estearato de <b>sodio</b> (NaOH)</td><td>Mayor (crema dura)</td><td>≈ 8,24 (el más alcalino)</td><td>Más tizado al aplicar; poco perlado</td></tr>
+      <tr><td>Estearato de <b>potasio</b> (KOH)</td><td>Menor (más fluida)</td><td>≈ 7,74 (el menor)</td><td>Menos tizado</td></tr>
+      <tr><td>Mezcla <b>sodio + potasio</b></td><td>Intermedia</td><td>Intermedio</td><td><b>Mayor perlado</b></td></tr>
+      <tr><td>Estearato de <b>TEA</b></td><td>Crema suave</td><td>Más bajo que el de sodio</td><td>Suave</td></tr>
+    </tbody></table>
+    <div class="trap"><b>Trampas del banco</b>«El de potasio da más consistencia» = <b>falso</b> (es el de sodio). «Se saponifica todo el ácido» = <b>falso</b> (10–30 %). «Mayor emulsificación → menor consistencia» = <b>falso</b> (es mayor).</div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>4 · Fórmulas, factores de conversión y comparador</h3>
+    <p><b>Mismo ácido, distinta base:</b> como cada base pesa distinto, la <b>masa</b> necesaria cambia, pero los <b>mmol</b> (la cantidad de grupos ácido) son los mismos.</p>
+    <div class="tech"><b>Técnica</b><code>mmol = m<sub>ácido</sub> · IA / 56</code> · <code>m<sub>base</sub> = mmol · PM<sub>equiv.</sub></code> · para el bórax <code>PM<sub>equiv.</sub> = PM/2</code></div>
+    <div class="terms" data-t="alcali,bfact" data-titles="1"></div>
+    <h3>Factores de conversión (mg de base por cada mg de KOH-equivalente de acidez)</h3>
+    <table><thead><tr><th>Base</th><th>PM equivalente (mg/mmol o mg/meq)</th><th>Factor = PM<sub>eq</sub> / 56,11</th><th>Lectura</th></tr></thead><tbody>
+      <tr><td>KOH</td><td>56,11</td><td><b>1,000</b></td><td>1 mg de acidez (como KOH) pide 1,000 mg de KOH</td></tr>
+      <tr><td>NaOH</td><td>40,00</td><td><b>0,713</b></td><td>pide 0,713 mg de NaOH</td></tr>
+      <tr><td>TEA</td><td>149,2</td><td><b>2,659</b></td><td>pide 2,659 mg de TEA</td></tr>
+      <tr><td>Bórax·10H₂O</td><td>190,7 (381,4 / 2)</td><td><b>3,399</b></td><td>pide 3,399 mg de bórax</td></tr>
+    </tbody></table>
+    <p style="font-size:.88rem;color:var(--mute)">En el curso se usan 56, 40 y 150, y por eso los resultados difieren un poco (p. ej. TEA: 1 687,5 mg con 150). Lo importante es el procedimiento.</p>
+    <h3 style="margin-top:16px">🧮 Comparador: ¿cuánto de cada base para la misma acidez?</h3>
+    <div class="row"><div><label>Masa del material ácido (g)</label><input id="cb-g" type="number" value="4"></div><div><label>Índice de acidez IA (mg KOH/g)</label><input id="cb-ia" type="number" value="210"></div></div>
+    <div class="chips"><button class="ghost" data-cb="4,210">4 g de ácido esteárico (IA 210) · banco</button><button class="ghost" data-cb="15,20">15 g de cera de abejas (IA 20)</button></div>
+    <div class="steps" id="cb-out"></div>
+  </div>
+</section>
+
+<!-- INDICE DE YODO -->
+<section class="sec" id="yodo">
+  <span class="tag">Fase oleosa · desde cero</span>
+  <h2>Índice de yodo: cuánta “insaturación” tiene una grasa</h2>
+  <p class="lead">No se da nada por sabido: primero el vocabulario, luego qué mide, por qué importa en una formulación, las fórmulas con sus factores de conversión y tres calculadoras.</p>
+
+  <div class="card"><h3>0 · Vocabulario mínimo</h3>
+    <table><thead><tr><th>Palabra</th><th>Qué es</th></tr></thead><tbody>
+      <tr><td><b>Ácido graso</b></td><td>Una cadena de carbonos (la «cola») que termina en un grupo –COOH (la «cabeza»). Ej.: el esteárico tiene 18 carbonos.</td></tr>
+      <tr><td><b>Saturado</b></td><td>Cada carbono de la cola tiene <b>todos los hidrógenos que puede tener</b>; solo hay enlaces simples C–C. La cadena es <b>recta</b> y se apila ordenada.</td></tr>
+      <tr><td><b>Insaturado</b></td><td>A la cadena le <b>faltan hidrógenos</b>: entre dos carbonos hay un <b>doble enlace C=C</b>. La cadena se <b>dobla</b> y no se apila bien, por eso estas grasas son más líquidas.</td></tr>
+      <tr><td><b>Doble enlace C=C</b></td><td>El punto <b>reactivo</b> (“débil”) de la cadena: ahí se pegan el yodo en el laboratorio y el oxígeno en el estante.</td></tr>
+      <tr><td><b>Triglicérido</b></td><td>Glicerol + 3 ácidos grasos. Es la forma en que viene la mayoría de aceites y grasas.</td></tr>
+      <tr><td><b>Enranciamiento</b></td><td>Daño por <b>oxidación</b> de una grasa: aparece mal olor, mal sabor y color amarillo.</td></tr>
+      <tr><td><b>Antioxidante</b></td><td>Sustancia que frena la oxidación. Ej.: α-tocoferol (vitamina E), BHT.</td></tr>
+      <tr><td><b>Yodo (I₂)</b></td><td>Reactivo del laboratorio que se “pega” a los dobles enlaces. Se usa como <b>sonda</b> para contarlos.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>1 · Qué es el índice de yodo</h3>
+      <div class="tech"><b>Técnica</b>El <b>índice de yodo (IY)</b> es la masa de yodo (I₂), en <b>gramos</b>, que reacciona con <b>100 g</b> de grasa o aceite. <b>Unidad: g I₂ / 100 g de muestra.</b> Como el yodo se adiciona a los dobles enlaces (C=C + I₂ → C(I)–C(I)), <b>más dobles enlaces ⇒ más yodo ⇒ IY más alto</b>. Mide el <b>grado de insaturación</b>.</div>
+      <div class="analogy"><b>Analogía 1 · el estacionamiento</b>Cada doble enlace es un <b>puesto libre</b> en un estacionamiento. El yodo son los carros que entran. El IY cuenta cuántos carros caben en 100 g de grasa: un estacionamiento lleno (grasa saturada) no recibe ninguno, IY ≈ 0.</div>
+      <div class="analogy"><b>Analogía 2 · la manzana golpeada (de clase)</b>Cada golpe es un doble enlace y por ahí empieza a oxidarse. El IY cuenta los golpes. El antioxidante es el limón que frena la oxidación.</div>
+    </div>
+    <div class="card"><h3>Míralo: saturado contra insaturado</h3>
+      <svg id="iy-svg" viewBox="0 0 340 190" style="width:100%;background:#f5f8ff;border-radius:10px"></svg>
+      <div class="row" style="margin-top:8px"><div style="flex:0 0 auto"><button id="iy-go">➕ Agregar yodo</button></div><div style="flex:0 0 auto"><button id="iy-rs" class="ghost">Reiniciar</button></div></div>
+      <p id="iy-txt" style="font-size:.9rem;margin:8px 0 0">Arriba: ácido esteárico (saturado, recta). Abajo: ácido oleico (1 doble enlace, doblada). Pulsa «Agregar yodo».</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>2 · Por qué importa en una formulación</h3>
+    <table><thead><tr><th></th><th>IY <b>bajo</b> (saturado)</th><th>IY <b>alto</b> (insaturado)</th></tr></thead><tbody>
+      <tr><td>Estabilidad</td><td>Estable, no se enrancia fácil</td><td><b>Se oxida</b>: rancidez, olor, color amarillo</td></tr>
+      <tr><td>Antioxidante</td><td>Casi no hace falta (vaselina, aceite mineral, parafina)</td><td><b>Hace falta</b> (tocoferol, BHT…), y envase bien cerrado y opaco</td></tr>
+      <tr><td>Consistencia</td><td>Más sólido, mayor punto de fusión</td><td>Más líquido, menor punto de fusión</td></tr>
+      <tr><td>Ejemplo del curso</td><td>Ácido esteárico <b>triple prensado</b> (XXX): IY máx. 3</td><td>Ácido esteárico <b>simple</b> (X): IY 9–15, porque lleva más ácido oleico</td></tr>
+    </tbody></table>
+    <h3 style="margin-top:14px">Tu dato de clase: el ácido esteárico según el prensado</h3>
+    <table><thead><tr><th>Prensado</th><th>% de ácido oleico (insaturado)</th><th>Punto de fusión</th><th>IY (g I₂/100 g)</th></tr></thead><tbody>
+      <tr><td>Simple (X)</td><td>15</td><td>52/53 °C</td><td>9–15</td></tr><tr><td>Doble (XX)</td><td>10</td><td>53/54 °C</td><td>5–8</td></tr><tr><td>Triple (XXX)</td><td>5</td><td>54/55 °C</td><td>máx. 3</td></tr></tbody></table>
+    <p>Más prensado ⇒ menos oleico ⇒ <b>menos insaturación</b> ⇒ IY menor, <b>mayor punto de fusión</b> y <b>más estabilidad</b>. Por eso en una vanishing cream conviene el esteárico triple prensado.</p>
+    <h3>Valores típicos de otros materiales</h3>
+    <table><thead><tr><th>Material</th><th>IY (g I₂/100 g)</th><th>Lectura</th></tr></thead><tbody>
+      <tr><td>Aceite mineral, vaselina, parafina</td><td>≈ 0</td><td>Hidrocarburos saturados: no se enrancian</td></tr>
+      <tr><td>Cera de abejas †</td><td>≈ 8–11</td><td>Bajo</td></tr>
+      <tr><td>Aceite de ricino †</td><td>≈ 82–90</td><td>Medio (un doble enlace por ácido ricinoleico)</td></tr>
+      <tr><td>Aceite de oliva †</td><td>≈ 75–94</td><td>Medio</td></tr>
+      <tr><td>Aceite de lino †</td><td>≈ 170–204</td><td>Muy alto: se oxida y se «seca» rápido</td></tr>
+      <tr><td>Ácido oleico (1 C=C)</td><td>≈ 90 (calculado)</td><td>Referencia teórica de tus apuntes</td></tr>
+      <tr><td>Ácido linoleico (2 C=C)</td><td>≈ 181 (calculado)</td><td>El IY crece con los dobles enlaces</td></tr>
+    </tbody></table>
+    <p style="font-size:.85rem;color:var(--mute)">† Rangos típicos de literatura, puestos como complemento: no vienen de tu curso. El IY es una <b>guía</b> de la insaturación, no la única causa de oxidación.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>3 · Fórmulas con sus factores de conversión</h3>
+    <div class="tech"><b>3.1 · IY teórico de una molécula</b><code>IY = (n · 253,81 · 100) / PM</code></div><div class="terms" data-t="iy_teor"></div>
+    <div class="tech"><b>3.2 · Dobles enlaces por molécula (despeje)</b><code>n = IY · PM / 25 381</code></div><div class="terms" data-t="iy_n"></div>
+    <div class="tech"><b>3.3 · Moles de C=C en 100 g</b><code>mol C=C / 100 g = IY / 253,81</code></div><div class="terms" data-t="iy_mol"></div>
+    <div class="tech"><b>3.4 · IY de una mezcla</b><code>IY<sub>mezcla</sub> = Σ(m<sub>i</sub> · IY<sub>i</sub>) / Σm<sub>i</sub></code> (igual que el HLB requerido: promedio ponderado por masa)</div><div class="terms" data-t="iy_mez"></div>
+    <div class="tech"><b>3.5 · IY en el laboratorio (método de Wijs, titulación)</b><code>IY = (B − V) · N · 12,69 / m</code></div><div class="terms" data-t="iy_lab"></div>
+    <h3>Tabla de factores y constantes</h3>
+    <table><thead><tr><th>Factor / constante</th><th>Valor</th><th>De dónde sale / para qué sirve</th></tr></thead><tbody>
+      <tr><td>Masa molar del yodo I₂</td><td><b>253,81 g/mol</b></td><td>2 × 126,90 (I). 1 mol de I₂ se adiciona a 1 mol de C=C.</td></tr>
+      <tr><td>Factor 25 381</td><td><b>253,81 × 100</b></td><td>Pasa entre IY y n: <code>IY = n·25 381/PM</code></td></tr>
+      <tr><td>Factor 12,69</td><td><b>126,9 / 10</b></td><td>Titulación: 1 meq de tiosulfato = 126,9 mg de yodo; ×100/1000 → g por 100 g</td></tr>
+      <tr><td>mmol C=C por gramo</td><td><b>IY / 25,381</b></td><td>Ej.: IY 90 → 3,55 mmol de C=C por g</td></tr>
+      <tr><td>%AGL (como oleico)</td><td><b>IA × 0,503</b></td><td>Pasa el índice de acidez a % de ácidos grasos libres: 282,47 / (56,11 × 10)</td></tr>
+      <tr><td>PM del triglicérido</td><td><b>168 300 / IS</b></td><td>Pasa el índice de saponificación a PM: 3 × 56,1 × 1000</td></tr>
+      <tr><td>Unidades</td><td>1 g = 1000 mg · 1 mol = 1000 mmol</td><td>mg/mmol es numéricamente igual a g/mol</td></tr>
+    </tbody></table>
+    <h3>Los tres índices, para que no se confundan</h3>
+    <table><thead><tr><th>Índice</th><th>Qué mide</th><th>Unidad</th><th>Para qué se usa aquí</th></tr></thead><tbody>
+      <tr><td><b>Acidez (IA)</b></td><td>Ácidos grasos <b>libres</b> (–COOH sin reaccionar)</td><td>mg KOH / g</td><td>Calcular el álcali del jabón in situ y el bórax de la cold cream</td></tr>
+      <tr><td><b>Saponificación (IS)</b></td><td>Ácidos libres <b>+ ésteres</b> (los que se pueden hidrolizar)</td><td>mg KOH / g</td><td>Caracterizar el material (esteárico: 206–213)</td></tr>
+      <tr><td><b>Yodo (IY)</b></td><td>Dobles enlaces C=C (insaturación)</td><td>g I₂ / 100 g</td><td>Saber qué tanto se oxida: ¿hace falta antioxidante?</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>4 · Calculadoras</h3>
+    <h3 style="margin-top:0">A · IY teórico de una molécula</h3>
+    <div class="chips" id="iyA-pre"></div>
+    <div class="row"><div><label>Masa molar PM (g/mol)</label><input id="iyA-pm" type="number" step="0.01" value="282.47"></div><div><label>Dobles enlaces por molécula n</label><input id="iyA-n" type="number" value="1"></div></div>
+    <div class="steps" id="iyA-out"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <h3>B · IY de una fase oleosa (mezcla) y riesgo de oxidación</h3>
+    <table><thead><tr><th>Ingrediente</th><th>Masa (g)</th><th>IY (g I₂/100 g)</th></tr></thead><tbody id="iyB-body"></tbody></table>
+    <div class="row" style="margin-top:8px"><div style="flex:0 0 auto"><button id="iyB-add" class="ghost">+ ingrediente</button></div></div>
+    <div class="steps" id="iyB-out"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <h3>C · IY en el laboratorio (titulación de Wijs)</h3>
+    <div class="row"><div><label>B: tiosulfato del blanco (mL)</label><input id="iyC-b" type="number" step="0.1" value="30"></div><div><label>V: tiosulfato de la muestra (mL)</label><input id="iyC-v" type="number" step="0.1" value="20"></div><div><label>N: normalidad del tiosulfato (eq/L)</label><input id="iyC-n" type="number" step="0.01" value="0.1"></div><div><label>m: masa de muestra (g)</label><input id="iyC-m" type="number" step="0.01" value="0.25"></div></div>
+    <div class="steps" id="iyC-out"></div>
+    <p style="font-size:.85rem;color:var(--mute)">La titulación de Wijs no está en el programa: es un complemento para entender de dónde sale el número.</p>
+  </div>
 </section>
 
 <!-- SEMISOLIDOS -->
@@ -325,7 +504,7 @@ Verificación: (mA·HLB A + mB·HLB B)/mE = ___ ✓</div></div>
       <p id="cl-q" style="font-weight:600"></p><div class="chips" id="cl-btns"></div><div id="cl-fb" class="why"></div>
       <div class="stat"><span>Aciertos: <b id="cl-ok">0</b> / <b id="cl-tot">0</b></span></div></div>
     <div class="card"><h3>Número de agua</h3>
-      <div class="tech"><b>Técnica</b>mL de agua que incorporan 100 g de base. <code>N = mL/g × 100</code>. No se usa en PEG (se disuelve).</div>
+      <div class="tech"><b>Técnica</b>mL de agua que incorporan 100 g de base. <code>N = mL/g × 100</code>. No se usa en PEG (se disuelve).</div><div class="terms" data-t="nagua"></div>
       <div class="row"><div><label>Base (g)</label><input id="na-g" type="number" value="5"></div><div><label>Agua incorporada (mL)</label><input id="na-v" type="number" step="0.1" value="2.3"></div></div>
       <div class="steps" id="na-out"></div></div>
   </div>
@@ -400,5 +579,6 @@ Verificación: (mA·HLB A + mB·HLB B)/mE = ___ ✓</div></div>
 <script src="js/sims.js"></script>
 <script src="js/app.js"></script>
 <script src="js/hlbreq.js"></script>
+<script src="js/yodo.js"></script>
 </body>
 </html>

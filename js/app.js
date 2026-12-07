@@ -3,7 +3,7 @@
   const D = window.DATA;
   const $ = (s) => document.querySelector(s);
   const f = (x, d = 2) => (+x).toLocaleString('es', { maximumFractionDigits: d });
-  const blk = (n, titulo, calc, que, interp) => `<div class="stp"><h4>${n} · ${titulo}</h4><pre class="calc">${calc}</pre><p><b>Qué está pasando:</b> ${que}</p><p><b>Interpretación:</b> ${interp}</p></div>`;
+  const blk = (n, titulo, calc, que, interp) => `<div class="stp"><h4>${n} · ${titulo}</h4><pre class="calc">${calc}</pre>${termsFor(titulo)}<p><b>Qué está pasando:</b> ${que}</p><p><b>Interpretación:</b> ${interp}</p></div>`;
   const zone = (v) => v < 3 ? 'la zona de los antiespumantes (0–3)' : v < 6 ? 'la zona de los emulsificantes W/O (3–6)' : v < 8 ? 'la zona intermedia entre W/O y O/W (6–8)' : v <= 16 ? 'la zona de los emulsificantes O/W (8–16)' : 'la zona de los solubilizantes (15–18) o por encima';
 
 
@@ -217,6 +217,8 @@
   $('#fc-next').onclick = () => { fi = (fi + 1) % D.flash.length; card(); };
   $('#fc-prev').onclick = () => { fi = (fi - 1 + D.flash.length) % D.flash.length; card(); };
   card();
+
+  document.querySelectorAll('.terms[data-t]').forEach(el => { el.innerHTML = el.dataset.t.split(',').map(k => termsHTML(k, el.dataset.titles)).join(''); });
 
   /* ---------- Referencia ---------- */
   let loaded = false;
