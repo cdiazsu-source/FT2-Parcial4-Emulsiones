@@ -3,6 +3,9 @@
   const D = window.DATA;
   const $ = (s) => document.querySelector(s);
   const f = (x, d = 2) => (+x).toLocaleString('es', { maximumFractionDigits: d });
+  const blk = (n, titulo, calc, que, interp) => `<div class="stp"><h4>${n} · ${titulo}</h4><pre class="calc">${calc}</pre><p><b>Qué está pasando:</b> ${que}</p><p><b>Interpretación:</b> ${interp}</p></div>`;
+  const zone = (v) => v < 3 ? 'la zona de los antiespumantes (0–3)' : v < 6 ? 'la zona de los emulsificantes W/O (3–6)' : v < 8 ? 'la zona intermedia entre W/O y O/W (6–8)' : v <= 16 ? 'la zona de los emulsificantes O/W (8–16)' : 'la zona de los solubilizantes (15–18) o por encima';
+
 
   /* nav */
   $('#menuBtn').onclick = () => $('#nav').classList.toggle('open');
@@ -34,15 +37,36 @@
   const pre = $('#dv-pre');
   D.davies.forEach(d => { const b = document.createElement('button'); b.className = 'ghost'; b.textContent = d.n; b.onclick = () => { $('#dv-h').value = d.h; $('#dv-n').value = d.c; dv(); }; pre.appendChild(b); });
   function dv() {
-    const h = +$('#dv-h').value, n = +$('#dv-n').value, v = 7 + h - 0.475 * n;
-    $('#dv-out').innerHTML = `HLB = 7 + ${h} − (${n} × 0,475)\n    = 7 + ${h} − ${f(n * .475, 3)}\n    = <b>${f(v, 1)}</b>`; pin(v);
+    const h = +$('#dv-h').value, n = +$('#dv-n').value, lip = n * 0.475, v = 7 + h - lip;
+    let o = blk('Paso 1', 'Punto de partida', 'HLB base = 7  (adimensional)',
+      'El método de Davies empieza en 7, el valor de una molécula perfectamente equilibrada entre su parte hidrófila y su parte lipófila.',
+      'Todo lo que sumes (grupos polares) la acerca al agua; todo lo que restes (cadena de carbonos) la acerca al aceite.');
+    o += blk('Paso 2', 'Contribución lipófila (la cola)', `n · 0,475 = ${n} × 0,475 = ${f(lip, 3)}  (adimensional)`,
+      `Cada grupo CH, CH₂ o CH₃ de la cadena hidrocarbonada resta 0,475. Se cuentan ${n} grupos.`,
+      `La cola aporta −${f(lip, 3)}. ${n >= 12 ? 'Es una cadena larga: la molécula tiene una cola grasa importante que la jala hacia el aceite.' : 'Es una cadena corta: la cola jala poco hacia el aceite.'}`);
+    o += blk('Paso 3', 'Contribución hidrófila (la cabeza)', `Σ grupos hidrofílicos = +${f(h, 1)}  (adimensional)`,
+      'Se suma el número de grupo de cada parte polar de la molécula. Por ejemplo: sulfato de sodio = +38,7 y amonio cuaternario = +22,0.',
+      `La cabeza aporta +${f(h, 1)}. ${h >= 20 ? 'Es un grupo muy fuertemente polar (iónico), por eso estos tensioactivos son muy afines al agua.' : 'Es un grupo moderadamente polar.'}`);
+    o += blk('Paso 4', 'HLB de la molécula', `HLB = 7 + ${f(h, 1)} − ${f(lip, 3)}\n    = ${f(v, 2)}  (adimensional)`,
+      'Se suman todas las contribuciones: la base de 7, más la cabeza polar, menos la cola.',
+      `HLB = <b>${f(v, 1)}</b>: ${zone(v)}. ${v > 20 ? 'Pasa de 20, que es el tope de la escala de Griffin; el método de Davies sí admite valores mayores (el lauril sulfato da 40) y solo indica que es muy hidrófilo: actúa como detergente o solubilizante, no como emulsificante W/O.' : v >= 8 ? 'Favorece emulsiones O/W (Bancroft: es más soluble en agua, así que el agua es la fase continua).' : v < 6 ? 'Favorece emulsiones W/O (es más soluble en aceite).' : ''}`);
+    $('#dv-out').innerHTML = o; pin(v);
   }
   ['#dv-h', '#dv-n'].forEach(s => $(s).addEventListener('input', dv)); dv();
 
   function mx() {
     const x = +$('#mx').value / 100; $('#mx-l').textContent = Math.round(x * 100);
-    const v = x * 15 + (1 - x) * 4.3;
-    $('#mx-out').innerHTML = `HLB = ${f(x, 2)}×15,0 + ${f(1 - x, 2)}×4,3 = <b>${f(v, 2)}</b>\n${v < 6 ? 'Favorece W/O' : v >= 8 ? 'Favorece O/W' : 'Zona intermedia (humectante)'}`; pin(v);
+    const a = x * 15, b = (1 - x) * 4.3, v = a + b;
+    let o = blk('Paso 1', 'Fracciones de cada tensioactivo', `f(Tween 80) = ${f(x, 2)}   f(Span 80) = ${f(1 - x, 2)}  (adimensional; ${f(x * 100, 0)} % y ${f((1 - x) * 100, 0)} % p/p de la mezcla)`,
+      'Se parte de cómo está repartida la masa de la mezcla entre el tensioactivo hidrófilo (Tween 80, HLB 15,0) y el lipófilo (Span 80, HLB 4,3).',
+      `La mezcla es ${f(x * 100, 0)} % Tween 80 y ${f((1 - x) * 100, 0)} % Span 80. Las dos fracciones siempre suman 1.`);
+    o += blk('Paso 2', 'Aporte de cada uno al HLB', `Tween 80: ${f(x, 2)} × 15,0 = ${f(a, 2)}\nSpan 80:  ${f(1 - x, 2)} × 4,3 = ${f(b, 2)}  (adimensional)`,
+      'Los HLB son aditivos: cada tensioactivo aporta su HLB multiplicado por la fracción de la mezcla que representa.',
+      `Aporta más ${a > b ? 'el Tween 80 (hidrófilo)' : a < b ? 'el Span 80 (lipófilo)' : 'cada uno por igual'}, porque ${a > b ? 'hay más de él o su HLB pesa más en esta proporción' : 'hay más de él en la mezcla'}.`);
+    o += blk('Paso 3', 'HLB de la mezcla', `HLB = ${f(a, 2)} + ${f(b, 2)} = ${f(v, 2)}  (adimensional)`,
+      'Se suman los aportes. Es un promedio ponderado por masa de los dos HLB.',
+      `HLB de la mezcla = <b>${f(v, 2)}</b>, en ${zone(v)}. ${v < 6 ? 'Favorece W/O.' : v >= 8 ? 'Favorece O/W.' : 'Es una zona intermedia (humectante).'} Siempre queda entre 4,3 y 15,0: mover el deslizador solo cambia qué tan cerca está de cada extremo.`);
+    $('#mx-out').innerHTML = o; pin(v);
   }
   $('#mx').addEventListener('input', mx); mx();
 
@@ -74,17 +98,41 @@
   function al() {
     const g = +$('#al-g').value, p = +$('#al-p').value / 100, ia = +$('#al-ia').value;
     const pa = +$('#al-a').value, pb = +$('#al-b').value, pc = +$('#al-c').value, pt = +$('#al-pt').value;
-    const sap = g * p, mmol = sap * ia / 56, tot = pa + pb + pc || 1;
-    const m = (parts, pm) => Math.round(mmol * parts / tot * pm * 10) / 10;
-    $('#al-out').innerHTML = `Ácido saponificado = ${g} × ${f(p * 100)} % = ${f(sap, 3)} g\nmmol grupos ácido = ${f(sap, 3)} × ${ia} / 56 = <b>${f(mmol, 2)} mmol</b>\nReparto ${pa}:${pb}:${pc}\nNaOH = ${f(mmol * pa / tot, 3)} mmol × 40 = <b>${f(m(pa, 40), 1)} mg</b>\nKOH  = ${f(mmol * pb / tot, 3)} mmol × 56 = <b>${f(m(pb, 56), 1)} mg</b>\nTEA  = ${f(mmol * pc / tot, 3)} mmol × ${pt} = <b>${f(m(pc, pt), 1)} mg</b>  (banco: 1 687 mg)`;
+    const sap = g * p, mg = sap * ia, mmol = mg / 56, tot = pa + pb + pc || 1;
+    const mm = (parts) => mmol * parts / tot, ms = (parts, pm) => Math.round(mm(parts) * pm * 10) / 10;
+    let o = blk('Paso 1', 'Ácido que se saponifica', `m = ${f(g)} g × ${f(p * 100)} % = ${f(sap, 3)} g de ácido esteárico`,
+      'No se neutraliza todo el ácido esteárico: solo una parte se convierte en jabón (el emulsificante). El resto queda como ácido libre en la fase oleosa y aporta cuerpo.',
+      `Se van a convertir ${f(sap, 3)} g (de ${f(g)} g). Por eso en la vanishing cream NO se saponifica la totalidad del ácido.`);
+    o += blk('Paso 2', 'Moles de ácido a neutralizar', `${f(sap, 3)} g × ${f(ia)} mg KOH/g = ${f(mg, 1)} mg KOH-equiv.\n${f(mg, 1)} mg / 56 mg/mmol = ${f(mmol, 2)} mmol`,
+      'El índice de acidez (IA) indica cuántos mg de KOH neutralizan 1 g de ácido. Multiplicar por los gramos da los mg de KOH equivalentes, y dividir por 56 mg/mmol (PM del KOH) los convierte a mmol de grupos ácido.',
+      `Hay ${f(mmol, 2)} mmol de grupos –COOH por neutralizar. Como la reacción ácido–base es 1 : 1, se necesitan <b>${f(mmol, 2)} mmol de base en total</b>, repartidos entre las bases elegidas.`);
+    o += blk('Paso 3', 'Reparto entre las bases', `Relación NaOH : KOH : TEA = ${pa} : ${pb} : ${pc}  (suma ${tot})\nNaOH = ${f(mm(pa), 3)} mmol   KOH = ${f(mm(pb), 3)} mmol   TEA = ${f(mm(pc), 3)} mmol`,
+      'Los mmol totales se reparten según las partes indicadas. Cada base forma su propio jabón (estearato de sodio, de potasio o de trietanolamina).',
+      `${pa ? 'El estearato de sodio da más consistencia; ' : ''}${pb ? 'el de potasio da una crema más fluida; ' : ''}${pc ? 'el de TEA da un jabón suave y de pH más bajo. ' : ''}La proporción elegida define las propiedades finales de la emulsión.`);
+    o += blk('Paso 4', 'Masa de cada base', `NaOH = ${f(mm(pa), 3)} mmol × 40 mg/mmol = ${f(ms(pa, 40), 1)} mg\nKOH  = ${f(mm(pb), 3)} mmol × 56 mg/mmol = ${f(ms(pb, 56), 1)} mg\nTEA  = ${f(mm(pc), 3)} mmol × ${pt} mg/mmol = ${f(ms(pc, pt), 1)} mg`,
+      'Cada cantidad en mmol se multiplica por el peso molecular de su base (NaOH 40, KOH 56, TEA ≈ 150) para obtener los miligramos que se pesan.',
+      `Se pesan <b>${f(ms(pa, 40), 1)} mg de NaOH</b>${pb ? `, ${f(ms(pb, 56), 1)} mg de KOH` : ''}${pc ? ` y <b>${f(ms(pc, pt), 1)} mg de TEA</b>` : ''} (≈ ${f((ms(pa, 40) + ms(pb, 56) + ms(pc, pt)) / 1000, 3)} g en total). En el banco (1 : 3, 20 %) el resultado es NaOH 150 mg y TEA 1 687 mg. El PM de TEA puede ser 140 o 149,2 según la fuente; confirma cuál usa la profesora.`);
+    $('#al-out').innerHTML = o;
   }
   document.querySelectorAll('#al-g,#al-p,#al-ia,#al-a,#al-b,#al-c,#al-pt').forEach(i => i.addEventListener('input', al));
   document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => {
     const v = b.dataset.pre.split(','); ['al-g', 'al-p', 'al-ia', 'al-a', 'al-b', 'al-c'].forEach((id, k) => $('#' + id).value = v[k]); al();
   }); al();
   function bx() {
-    const g = +$('#bx-g').value, ia = +$('#bx-ia').value, pm = +$('#bx-pm').value, meq = g * ia / 56.1;
-    $('#bx-out').innerHTML = `KOH-equiv = ${g} × ${ia} = ${f(g * ia)} mg\nmeq = ${f(g * ia)} / 56,1 = ${f(meq, 2)}\nBórax = ${f(meq, 2)} × (${pm}/2) = <b>${f(meq * pm / 2, 0)} mg</b>`;
+    const g = +$('#bx-g').value, ia = +$('#bx-ia').value, pm = +$('#bx-pm').value, mg = g * ia, meq = mg / 56.1, eq = pm / 2;
+    let o = blk('Paso 1', 'Acidez de la cera', `${f(g)} g × ${f(ia)} mg KOH/g = ${f(mg, 1)} mg KOH-equiv.`,
+      'La cera de abejas contiene ácidos grasos libres (como el ácido cerótico). Su índice de acidez (≈ 18–24 mg KOH/g) dice cuánta base hace falta para neutralizarlos.',
+      `Los ácidos libres de ${f(g)} g de cera equivalen a ${f(mg, 1)} mg de KOH. Es esa acidez la que se convertirá en jabón (cerotato de sodio), el coemulsificante de la cold cream.`);
+    o += blk('Paso 2', 'Milimoles equivalentes (meq) de ácido', `${f(mg, 1)} mg / 56,1 mg/meq = ${f(meq, 2)} meq`,
+      'Se divide por el peso equivalente del KOH (56,1) para pasar de “mg de KOH” a “milequivalentes de ácido”.',
+      `Hay ${f(meq, 2)} meq de ácido libre que neutralizar.`);
+    o += blk('Paso 3', 'Peso equivalente del bórax', `PM/2 = ${f(pm, 1)} / 2 = ${f(eq, 1)} mg/meq`,
+      'El tetraborato de sodio decahidratado, al hidrolizarse en agua, libera 2 NaOH por mol (Na₂B₄O₇ + 7 H₂O → 2 NaOH + 4 H₃BO₃). Por eso 1 mol de bórax equivale a 2 equivalentes de base: su peso equivalente es la mitad del PM.',
+      `Cada meq de base aportada por el bórax “pesa” ${f(eq, 1)} mg. Si olvidas dividir entre 2 duplicarías la cantidad de bórax.`);
+    o += blk('Paso 4', 'Masa de bórax', `m = ${f(meq, 2)} meq × ${f(eq, 1)} mg/meq = ${f(meq * eq, 0)} mg  (= ${f(meq * eq / 1000, 3)} g)`,
+      'Se multiplican los meq de ácido por el peso equivalente del bórax.',
+      `Se pesan <b>${f(meq * eq, 0)} mg (${f(meq * eq / 1000, 3)} g) de bórax</b> para neutralizar la acidez de la cera. <b>No añadas glicerina</b> a esta fórmula: forma ácido glicerobórico, más fuerte que los ácidos grasos, y consumiría el bórax.`);
+    $('#bx-out').innerHTML = o;
   }
   document.querySelectorAll('#bx-g,#bx-ia,#bx-pm').forEach(i => i.addEventListener('input', bx)); bx();
   D.funciones.forEach(r => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${r[0]}</td><td>${r[1]}</td>`; $('#fn-body').appendChild(tr); });
@@ -103,7 +151,15 @@
         $('#cl-n').onclick = () => { ci++; cl(); }; };
       bx2.appendChild(b); });
   } cl();
-  function na() { const g = +$('#na-g').value, v = +$('#na-v').value; $('#na-out').innerHTML = `N = ${v} / ${g} × 100 = <b>${f(v / g * 100, 1)} mL por 100 g</b>`; }
+  function na() {
+    const g = +$('#na-g').value, v = +$('#na-v').value, n = v / g * 100;
+    $('#na-out').innerHTML = blk('Paso 1', 'Agua por gramo de base', `${f(v, 2)} mL / ${f(g, 2)} g = ${f(v / g, 3)} mL/g`,
+      'Se añade agua gota a gota a la base hasta que ya no se incorpora más, y se compara el volumen retenido con la masa de base usada.',
+      `Cada gramo de base retiene ${f(v / g, 3)} mL de agua.`)
+      + blk('Paso 2', 'Número de agua (por 100 g)', `N = ${f(v / g, 3)} × 100 = ${f(n, 1)} mL por 100 g de base`,
+      'Se escala el resultado a 100 g para poder comparar bases entre sí, aunque se hayan ensayado con masas distintas.',
+      `La base incorpora <b>${f(n, 1)} mL de agua por cada 100 g</b>. Mayor número de agua significa mayor capacidad de absorción: una base oleaginosa pura tiene un número bajo, y una de absorción (con lanolina, alcohol cetílico o miristato de isopropilo) lo tiene alto. No se calcula en bases hidromiscibles (PEG) porque se disuelven en agua.`);
+  }
   ['#na-g', '#na-v'].forEach(s => $(s).addEventListener('input', na)); na();
   function peg(src) {
     const a = +$('#pg1').value, b = +$('#pg2').value, c = +$('#pg3').value, t = a + b + c || 1;
