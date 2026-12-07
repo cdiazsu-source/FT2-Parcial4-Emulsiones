@@ -15,31 +15,31 @@
         { t: `${f(iyT(2, 282.47))} g I₂/100 g`, why: 'Usaste n = 2. El oleico tiene un solo doble enlace (n = 1); n = 2 es el linoleico.' },
         { t: `${f(v / 2)} g I₂/100 g`, why: 'Usaste 126,9 (átomo de I) en vez de 253,81 (molécula I₂). Cada C=C consume una molécula de I₂.' },
         { t: `${f(v / 100, 2)} g I₂/100 g`, why: 'Olvidaste multiplicar por 100: el índice se expresa por 100 g de muestra.' }],
-      sol: stp('Solución', `IY = (n · 253,81 · 100) / PM\nIY = (1 × 253,81 × 100) / 282,47 = 25 381 / 282,47 = ${f(v, 2)} g I₂/100 g`, 'cada doble enlace adiciona una molécula de I₂; se calcula cuánto yodo consume 1 mol (253,81 g) y se escala a 100 g de muestra dividiendo por el PM.', `100 g de ácido oleico fijan ≈ ${f(v)} g de yodo: es un ácido graso monoinsaturado, con insaturación moderada.`, 'iy_teor') });
+      sol: stp('Paso 1 · Yodo que consume 1 mol', `1 C=C + 1 I₂ (relación 1:1)\nn = 1 → 1 I₂ por molécula de ácido oleico\ng de I₂ por mol = n × 253,81 = 1 × 253,81 = ${f(1 * I2, 2)} g/mol`, 'cada doble enlace C=C adiciona una molécula de I₂; por eso se multiplica n por la masa molar del I₂ (253,81 g/mol).', 'es el yodo que gasta 1 mol de la sustancia (g/mol).') + stp('Paso 2 · Escalar a 100 g de muestra', `IY = (${f(1 * I2, 2)} g/mol / 282,47 g/mol) × 100 g\nIY = ${f(v, 2)} g I₂ / 100 g`, 'se divide entre el PM (g/mol) para obtener g de yodo por g de muestra, y se multiplica por 100 g.', 'el IY es el yodo (g) que fijan 100 g de muestra.', 'iy_teor') + stp('Paso 3 · Interpretación', `IY = ${f(v)} g I₂ / 100 g`, 'se compara con la escala de insaturación.', 'es monoinsaturado: insaturación moderada; reactivo al O₂ pero menos que un poliinsaturado.') });
   }
   /* 2 linoleico */ {
     const v = iyT(2, 280.45);
     list.push({ tipo: 'Opción múltiple', q: 'El ácido linoleico (C₁₈H₃₂O₂, PM = 280,45 g/mol) tiene <b>2</b> dobles enlaces. ¿Cuál es su índice de yodo teórico?',
       opts: [{ t: `${f(v)} g I₂/100 g`, ok: 1 }, { t: `${f(iyT(1, 280.45))} g I₂/100 g`, why: 'Usaste n = 1 (monoinsaturado). Aquí n = 2.' }, { t: `${f(iyT(3, 280.45))} g I₂/100 g`, why: 'Usaste n = 3 (linolénico).' }, { t: `${f(iyT(2, 282.47))} g I₂/100 g`, why: 'Usaste el PM del oleico (282,47). Cada ácido tiene su PM; el linoleico pesa 280,45.' }],
-      sol: stp('Solución', `IY = (2 × 253,81 × 100) / 280,45 = 50 762 / 280,45 = ${f(v, 2)} g I₂/100 g`, 'igual que con el oleico, pero con n = 2 y el PM del linoleico.', `Duplicar los dobles enlaces casi duplica el índice (${f(v)} vs 89,9): más insaturación = más reactivo al oxígeno y más riesgo de rancidez.`, 'iy_teor') });
+      sol: stp('Paso 1 · Yodo que consume 1 mol', `1 C=C + 1 I₂ (relación 1:1)\nn = 2 → 2 I₂ por molécula de ácido linoleico\ng de I₂ por mol = n × 253,81 = 2 × 253,81 = ${f(2 * I2, 2)} g/mol`, 'cada doble enlace C=C adiciona una molécula de I₂; por eso se multiplica n por la masa molar del I₂ (253,81 g/mol).', 'es el yodo que gasta 1 mol de la sustancia (g/mol).') + stp('Paso 2 · Escalar a 100 g de muestra', `IY = (${f(2 * I2, 2)} g/mol / 280,45 g/mol) × 100 g\nIY = ${f(v, 2)} g I₂ / 100 g`, 'se divide entre el PM (g/mol) para obtener g de yodo por g de muestra, y se multiplica por 100 g.', 'el IY es el yodo (g) que fijan 100 g de muestra.', 'iy_teor') + stp('Paso 3 · Interpretación', `IY = ${f(v)} g I₂ / 100 g`, 'se compara con la escala de insaturación.', 'al tener 2 C=C el IY casi se duplica: más insaturación = más riesgo de rancidez.') });
   }
   /* 3 mezcla */ {
     const v = (60 * 80 + 40 * 35) / 100;
     list.push({ tipo: 'Opción múltiple', q: 'La fase oleosa de una crema tiene <b>60 g de aceite de oliva</b> (IY 80†) y <b>40 g de manteca de cacao</b> (IY 35†). ¿Cuál es el IY de la fase oleosa? <small>(† valores típicos de literatura)</small>',
       opts: [{ t: `${f(v)} g I₂/100 g`, ok: 1 }, { t: `${f((80 + 35) / 2)} g I₂/100 g`, why: 'Promedio simple. El IY se pondera por la masa de cada ingrediente (hay más aceite que manteca).' }, { t: `${f(60 * 0.35 + 40 * 0.8)} g I₂/100 g`, why: 'Cruzaste los IY: asignaste el 35 a 60 g y el 80 a 40 g.' }, { t: `${f(80 + 35)} g I₂/100 g`, why: 'Sumaste los IY. Es un promedio ponderado, no una suma.' }],
-      sol: stp('Solución', `IY mezcla = Σ(mᵢ · IYᵢ) / Σmᵢ\n= (60 × 80 + 40 × 35) / (60 + 40) = (4 800 + 1 400) / 100 = ${f(v)} g I₂/100 g`, 'el IY es aditivo por masa: cada ingrediente aporta su IY multiplicado por su masa, y se divide por la masa total.', `${f(v)} queda entre ambos y más cerca del aceite porque pesa más. Es una fase oleosa de insaturación media.`, 'iy_mez') });
+      sol: stp('Paso 1 · Masa total', `m total = 60 g + 40 g = 100 g`, 'se suman las masas de la fase oleosa (g).', 'es el denominador del promedio ponderado.') + stp('Paso 2 · Aporte de cada ingrediente (masa × IY)', `Aceite de oliva: 60 g × 80 g I₂/100 g = 4 800 g·(g I₂/100 g)\nManteca de cacao: 40 g × 35 g I₂/100 g = 1 400 g·(g I₂/100 g)`, 'cada ingrediente aporta su IY multiplicado por su masa.', 'el aceite aporta más porque pesa más y es más insaturado.') + stp('Paso 3 · IY de la mezcla', `IY mezcla = (4 800 + 1 400) / 100 g = ${f(v)} g I₂/100 g`, 'se suman los aportes y se divide entre la masa total (g).', `${f(v)} queda entre 35 y 80, más cerca del aceite: insaturación media.`, 'iy_mez') });
   }
   /* 4 Wijs */ {
     const v = (30 - 20) * 0.1 * 12.69 / 0.25;
     list.push({ tipo: 'Opción múltiple', q: 'En una determinación por el método de Wijs se pesan <b>0,25 g</b> de muestra. Blanco: <b>30,0 mL</b> de tiosulfato 0,1 N. Muestra: <b>20,0 mL</b>. ¿Cuál es el IY?',
       opts: [{ t: `${f(v)} g I₂/100 g`, ok: 1 }, { t: `${f(-v)} g I₂/100 g`, why: 'Restaste al revés (V − B). El blanco gasta más tiosulfato que la muestra: es B − V.' }, { t: `${f(v * 10)} g I₂/100 g`, why: 'Omitiste la normalidad (0,1): multiplica por N, no por 1.' }, { t: `${f((30 - 20) * 0.1 * 12.69)} g I₂/100 g`, why: 'Olvidaste dividir entre la masa de muestra (0,25 g).' }],
-      sol: stp('Solución', `IY = (B − V) · N · 12,69 / m\n= (30,0 − 20,0) × 0,1 × 12,69 / 0,25 = 12,69 / 0,25 = ${f(v, 2)} g I₂/100 g`, 'el blanco muestra cuánto yodo había; la muestra consumió parte, y por eso gasta menos tiosulfato. La diferencia (B − V) es el yodo que se fijó en los dobles enlaces.', `${f(v)} indica insaturación media-baja (similar a una grasa semisólida).`, 'iy_lab') });
+      sol: stp('Paso 1 · Yodo que se fijó (diferencia de tiosulfato)', `B − V = 30,0 mL − 20,0 mL = 10,0 mL`, 'el blanco muestra el yodo disponible; la muestra gastó menos tiosulfato porque parte del yodo ya se adicionó a sus C=C.', 'la diferencia (mL) es proporcional al yodo consumido por la muestra.') + stp('Paso 2 · Pasar a miliequivalentes', `meq = (B − V) × N = 10,0 mL × 0,1 meq/mL = 1,0 meq de I₂`, 'normalidad × volumen = meq de tiosulfato = meq de yodo fijados.', '1,0 meq de yodo reaccionaron con 0,25 g de muestra.') + stp('Paso 3 · Pasar a gramos de I₂ por 100 g', `g de I₂ = 1,0 meq × 0,1269 g/meq = 0,1269 g\nIY = 0,1269 g / 0,25 g × 100 = ${f(v, 2)} g I₂/100 g`, '1 meq de I₂ pesa 126,9 mg (0,1269 g); se divide entre la masa de muestra (g) y se multiplica por 100.', `${f(v)} g I₂/100 g indica insaturación media-baja. Atajo: IY = (B − V)·N·12,69/m.`, 'iy_lab') });
   }
   /* 5 inverso: mol C=C */ {
     const v = 90 / I2;
     list.push({ tipo: 'Opción múltiple', q: 'Un aceite tiene IY = 90 g I₂/100 g. ¿Cuántos <b>moles de dobles enlaces C=C</b> hay en 100 g de ese aceite?',
       opts: [{ t: `${f(v, 3)} mol`, ok: 1 }, { t: '90 mol', why: 'Confundiste gramos de I₂ con moles. Hay que dividir entre 253,81 g/mol.' }, { t: `${f(90 / 126.9, 3)} mol`, why: 'Dividiste por 126,9 (I atómico). Un C=C reacciona con I₂ completo (253,81).' }, { t: `${f(v * 2, 3)} mol`, why: 'Duplicaste: 1 mol de I₂ ↔ 1 mol de C=C, no 2.' }],
-      sol: stp('Solución', `mol C=C / 100 g = IY / 253,81 = 90 / 253,81 = ${f(v, 3)} mol`, 'cada mol de I₂ (253,81 g) se adiciona a un mol de dobles enlaces; entonces los gramos de yodo se convierten en moles.', `100 g de aceite contienen ≈ ${f(v * 1000, 0)} mmol de dobles enlaces: eso es lo que puede oxidarse.`, 'iy_mol') });
+      sol: stp('Paso 1 · Planteamiento', `1 mol de I₂ (253,81 g) ↔ 1 mol de C=C`, 'cada mol de yodo adicionado corresponde a un mol de dobles enlaces.', 'la relación 1:1 permite pasar de gramos de yodo a moles de C=C.') + stp('Paso 2 · Cálculo', `mol C=C / 100 g = IY / 253,81 = 90 g / 253,81 g/mol = ${f(v, 3)} mol`, 'se divide el yodo (g por 100 g de aceite) entre la masa molar del I₂ (g/mol): los gramos se cancelan y quedan moles.', `100 g de aceite contienen ≈ ${f(v * 1000, 0)} mmol de C=C: son los sitios que pueden oxidarse.`, 'iy_mol') });
   }
   /* 6 V/F */ list.push({ tipo: 'Verdadero / Falso', q: 'Marca cada afirmación como verdadera o falsa.', vf: [
     ['Un IY alto indica más dobles enlaces y mayor riesgo de rancidez oxidativa.', true, 'Los C=C son el punto de ataque del oxígeno.'],
@@ -63,20 +63,23 @@
         stp('Parte (c) · Antioxidante', `IY ≈ ${f(iy)} → insaturación media`, 'a mayor IY, mayor riesgo de oxidación y rancidez.', 'sí conviene incluir un antioxidante (p. ej. tocoferol o BHT) y proteger de luz y aire, porque más de la mitad del IY proviene del aceite de almendras.') });
   }
 
+  const vfSol = (e) => e.vf ? e.vf.map((v, i) => `<div class="stp"><h4>Afirmación ${i + 1}: ${v[1] ? 'VERDADERA' : 'FALSA'}</h4><p><b>Enunciado:</b> ${v[0]}</p><p><b>Qué está pasando:</b> ${v[2]}</p><p><b>Interpretación:</b> ${v[1] ? 'Se puede afirmar tal cual.' : 'Hay que corregirla según la explicación.'}</p></div>`).join('') : '';
   let done = 0, ok = 0; const root = $('#exy-list');
   const upd = () => { $('#exy-sc').textContent = `${ok} / ${done} (de ${list.length})`; $('#exy-bar').style.width = done / list.length * 100 + '%'; };
   function render() {
     root.innerHTML = ''; done = 0; ok = 0; upd();
     list.forEach((e, i) => {
       const el = document.createElement('div'); el.className = 'card';
-      el.innerHTML = `<span class="tag">Ejercicio ${i + 1} · ${e.tipo}</span><p style="margin-top:0">${e.q}</p><div class="opts"></div><div class="exres"></div>`;
-      const res = el.querySelector('.exres'), ob = el.querySelector('.opts');
+      el.innerHTML = `<span class="tag">Ejercicio ${i + 1} · ${e.tipo}</span><p style="margin-top:0">${e.q}</p><div class="opts"></div><div class="exres"></div><div style="margin-top:10px"><button class="ghost sbtn">📖 Ver paso a paso (detallado, con unidades)</button></div><div class="sbox" hidden><h3 style="margin-top:14px">Solución paso a paso</h3><div class="steps">${e.sol || e.solHtml || vfSol(e)}</div></div>`;
+      const res = el.querySelector('.exres'), ob = el.querySelector('.opts'), sb = el.querySelector('.sbox'), sbtn = el.querySelector('.sbtn');
+      const openSol = () => { sb.hidden = false; sbtn.textContent = '🔼 Ocultar paso a paso'; };
+      sbtn.onclick = () => { sb.hidden = !sb.hidden; sbtn.textContent = sb.hidden ? '📖 Ver paso a paso (detallado, con unidades)' : '🔼 Ocultar paso a paso'; };
       const sol = () => `<h3 style="margin-top:14px">Solución paso a paso</h3><div class="steps">${e.sol || e.solHtml}</div>`;
       if (e.opts) {
         const arr = e.opts.map((o) => ({ ...o })).sort(() => Math.random() - .5); let ans = false;
         arr.forEach((o, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${'ABCD'[k]})</b> ${o.t}`;
           b.onclick = () => { if (ans) return; ans = true; done++; if (o.ok) { ok++; b.classList.add('right'); } else { b.classList.add('wrong'); [...ob.children].forEach((x, j) => { if (arr[j].ok) x.classList.add('right'); }); }
-            res.innerHTML = `<p style="margin-top:12px">${o.ok ? '✅ <b>Correcto.</b>' : '❌ <b>No.</b> La correcta está en verde.'}</p>` + sol() + `<h3>Por qué fallan las otras opciones</h3><ul>${arr.filter(x => !x.ok).map(x => `<li><b>${x.t}</b>: ${x.why}</li>`).join('')}</ul>`; upd(); };
+            openSol(); res.innerHTML = `<p style="margin-top:12px">${o.ok ? '✅ <b>Correcto.</b>' : '❌ <b>No.</b> La correcta está en verde.'}</p>` + `<h3>Por qué fallan las otras opciones</h3><ul>${arr.filter(x => !x.ok).map(x => `<li><b>${x.t}</b>: ${x.why}</li>`).join('')}</ul>`; upd(); };
           ob.appendChild(b); });
       } else if (e.vf) {
         let got = 0, cnt = 0; ob.className = '';
@@ -86,7 +89,7 @@
             if (cnt === e.vf.length) { done++; if (got === cnt) ok++; res.innerHTML = `<p style="margin-top:12px"><b>${got} de ${cnt}</b> correctas.</p>`; upd(); } });
           ob.appendChild(d); });
       } else {
-        ob.className = ''; const b = document.createElement('button'); b.textContent = 'Ver solución'; b.onclick = () => { b.disabled = true; res.innerHTML = sol(); done++; upd(); }; ob.appendChild(b);
+        ob.className = ''; const b = document.createElement('button'); b.textContent = 'Marcar como resuelto'; b.onclick = () => { b.disabled = true; openSol(); done++; upd(); }; ob.appendChild(b);
       }
       root.appendChild(el);
     });
