@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FT2 · Parcial 4 · Emulsiones, semisólidos y geles</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<button id="menuBtn" class="ghost" aria-label="Menú">☰</button>
+<nav id="nav">
+  <div class="brand">Farmacotecnia II<small>Parcial 4 · Emulsiones y semisólidos</small></div>
+  <a href="#inicio"><span>🏠</span>Inicio y mapa</a>
+  <a href="#idea"><span>💧</span>La gran idea</a>
+  <a href="#fisica"><span>⚛️</span>Física de la gota</a>
+  <a href="#hlb"><span>⚖️</span>HLB y emulsificantes</a>
+  <a href="#estabilidad"><span>🧪</span>Estabilidad</a>
+  <a href="#jabon"><span>🧼</span>Jabón in situ y cálculos</a>
+  <a href="#semisolidos"><span>🧴</span>Semisólidos</a>
+  <a href="#geles"><span>🕸️</span>Geles</a>
+  <a href="#moleculas"><span>🔬</span>Moléculas 3D</a>
+  <a href="#practica"><span>✅</span>Quiz y tarjetas</a>
+  <a href="#referencia"><span>📚</span>Referencia completa</a>
+</nav>
+
+<main>
+<!-- INICIO -->
+<section class="sec" id="inicio"><div class="in">
+  <span class="tag" style="background:rgba(255,255,255,.15);color:#ffd166">4.º parcial · 15 % de la nota</span>
+  <h1>Emulsiones, semisólidos y geles</h1>
+  <p class="lead">Repaso visual e interactivo. Cada tema trae una <b>analogía</b>, la <b>definición técnica</b> que debes poder escribir y algo que puedes <b>mover</b> para entenderlo.</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h3>Ruta rápida (si es hoy)</h3><ol style="margin:0;padding-left:18px">
+      <li><a href="#hlb">HLB</a>: Davies, mezcla y requerido</li>
+      <li><a href="#jabon">Jabón in situ</a>: NaOH/TEA y bórax</li>
+      <li><a href="#practica">Quiz</a> del banco, 2 vueltas</li>
+      <li><a href="#estabilidad">Estabilidad</a> y <a href="#semisolidos">semisólidos</a></li></ol></div>
+    <div class="card"><h3>Previos que se usan</h3><p style="margin:0">HLB y cálculo de mezclas (cap. 2–4), <b>índice de acidez</b> y de saponificación (jabón in situ), Stokes (suspensiones) y reología/tixotropía.</p></div>
+    <div class="card"><h3>Cuenta regresiva</h3><div class="big" id="count">…</div><p style="margin:0;font-size:.9rem;color:var(--mute)">4.ª evaluación parcial: 7 de diciembre de 2026 (según el programa).</p></div>
+  </div>
+  <h3 style="margin-top:28px;color:#fff">Mapa de cifras (lo que se escribe en la hoja antes de empezar)</h3>
+  <div class="cheat">
+    <div><b>ΔW = γ · ΔA</b>Trabajo de emulsificación</div>
+    <div><b>A = 3·V<sub>d</sub> / r</b>Gotas 10× menores → 10× más área</div>
+    <div><b>HLB = 7 + Σ hidrof. − 0,475·n</b>Davies</div>
+    <div><b>HLB = f₁·HLB₁ + f₂·HLB₂</b>Mezcla (aditivo)</div>
+    <div><b>Ostwald: 74 %</b>Máx. fase interna</div>
+    <div><b>Bancroft</b>Fase continua = donde el emulsificante es más soluble</div>
+    <div><b>v = 2r²Δρg / 9η</b>Stokes (cremado)</div>
+    <div><b>Bórax: equiv = PM/2</b>No mezclar con glicerina</div>
+    <div><b>PEG 200 / 1500 / 4000</b>Líquido / semisólido / sólido</div>
+    <div><b>Complejo hidrotrópico 46 °C</b>Ungüento hidrófilo, enfriar lento</div>
+  </div>
+</div></section>
+
+<!-- GRAN IDEA (scrollytelling) -->
+<section class="sec" id="idea">
+  <span class="tag">Módulo 5 · Emulsiones</span>
+  <h2>La gran idea: una fiesta forzada entre dos invitados que se caen mal</h2>
+  <p class="lead">Baja despacio. La simulación de la izquierda cambia con cada paso (física real con Matter.js).</p>
+  <div class="scrolly">
+    <div class="stick">
+      <canvas id="cv-idea" height="380"></canvas>
+      <div class="stat"><span>Gotas: <b id="si-n">0</b></span><span>Radio medio: <b id="si-r">0</b></span><span id="si-lbl"></span></div>
+    </div>
+    <div id="steps">
+      <div class="step" data-s="0"><div class="card"><h3>1 · Agua y aceite no se mezclan</h3>
+        <div class="tech"><b>Técnica</b>Una <b>emulsión</b> es un sistema heterodisperso formado por al menos un líquido inmiscible disperso íntimamente en otro. Es <b>termodinámicamente inestable</b>.</div>
+        <div class="analogy"><b>Analogía</b>Dos invitados que se caen mal: apenas los sueltas, cada uno se va a su rincón.</div></div></div>
+      <div class="step" data-s="1"><div class="card"><h3>2 · Agitar crea gotas… y cuesta energía</h3>
+        <p>Cada gota nueva crea <b>interfase</b>. Crear área cuesta: <code>ΔW = γ·ΔA</code>. Agitar con alto cizallamiento rompe el aceite en gotas pequeñas.</p>
+        <div class="analogy"><b>Analogía</b>Partir una barra de chocolate en migajas: mucho más “superficie” y mucho trabajo.</div></div></div>
+      <div class="step" data-s="2"><div class="card"><h3>3 · Sin emulsificante: las gotas se funden</h3>
+        <p>Chocan, <b>coalescen</b> y suben (cremado) hasta separarse. Es el destino natural: la energía libre baja.</p>
+        <div class="trap"><b>Trampa</b>“Emulsión termodinámicamente estable” es <b>falso</b>. Lo que se logra es estabilidad <b>cinética</b> (retrasar la ruptura).</div></div></div>
+      <div class="step" data-s="3"><div class="card"><h3>4 · Con emulsificante: barrera en la interfase</h3>
+        <p>El emulsificante se coloca en la gota (película, carga, viscosidad) y <b>las gotas rebotan en vez de fundirse</b>.</p>
+        <div class="analogy"><b>Analogía</b>Un anfitrión que se pone entre los dos invitados: no se hacen amigos, pero ya no pelean.</div>
+        <div class="tech"><b>Técnica</b>Tensioactivos (monocapa, bajan γ), hidrocoloides (película polimolecular, ↑ viscosidad), sólidos finamente divididos (barrera de partículas, ángulo ≈ 90°).</div></div></div>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">Prueba tú mismo</h3>
+  <div class="card">
+    <canvas id="cv-lab" height="320"></canvas>
+    <div class="row">
+      <div><label>Emulsificante: <b id="v-emu">0</b> %</label><input id="emu" type="range" min="0" max="100" value="0"></div>
+      <div><label>Radio de gota (px): <b id="v-rad">12</b></label><input id="rad" type="range" min="6" max="26" value="12"></div>
+      <div><label>Viscosidad externa: <b id="v-vis">1</b></label><input id="vis" type="range" min="1" max="10" value="1"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="b-shake">🌀 Agitar</button><button id="b-reset" class="ghost">Reiniciar</button><button id="b-ow" class="ghost">Tipo: O/W</button></div>
+    <div class="stat"><span>Gotas: <b id="sl-n">0</b></span><span>Radio medio: <b id="sl-r">0</b></span><span>Con más viscosidad el cremado se frena; con más emulsificante no coalescen.</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><h3>O/W</h3><p>Gotas de <b>aceite</b> en agua. Fase externa: agua. Ej.: leche, vanishing cream, ungüento hidrófilo.</p></div>
+    <div class="card"><h3>W/O</h3><p>Gotas de <b>agua</b> en aceite. Ej.: mantequilla, cold cream.</p></div>
+    <div class="card"><h3>Múltiple W/O/W</h3><p>Gotas de agua dentro de gotas de aceite dentro de agua.</p></div>
+  </div>
+  <div class="trap"><b>Trampa de ventajas</b>No es ventaja de las emulsiones “un tiempo de vida largo”: son inestables.</div>
+</section>
+
+<!-- FISICA -->
+<section class="sec" id="fisica">
+  <span class="tag">Módulo 5 · Termodinámica</span>
+  <h2>La física de la gota: área, energía y Stokes</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Área y trabajo de emulsificación</h3>
+      <div class="tech"><b>Técnica</b><code>A = 3·V<sub>d</sub>/r</code> · <code>ΔW = γ·ΔA</code>. Menor gota ⇒ mucha más área ⇒ más emulsificante necesario.</div>
+      <label>Volumen de fase dispersa (cm³)</label><input id="a-v" type="number" value="100">
+      <label>Radio de gota: <b id="a-rl">10</b> µm</label><input id="a-r" type="range" min="0.2" max="50" step="0.1" value="10">
+      <label>Tensión interfacial γ (mN/m)</label><input id="a-g" type="number" value="25">
+      <div class="out" id="a-out"></div>
+      <svg id="a-svg" viewBox="0 0 300 70" style="width:100%"></svg>
+    </div>
+    <div class="card">
+      <h3>Stokes: ¿a qué velocidad sube o baja la gota?</h3>
+      <div class="analogy"><b>Analogía</b>Burbujas en un refresco: las grandes suben rápido; en miel, casi no se mueven.</div>
+      <div class="row"><div><label>Radio (µm)</label><input id="s-r" type="number" value="5"></div><div><label>Δρ = ρ<sub>int</sub> − ρ<sub>ext</sub> (g/mL)</label><input id="s-d" type="number" step="0.01" value="-0.1"></div><div><label>Viscosidad η (poise)</label><input id="s-e" type="number" step="0.01" value="0.01"></div></div>
+      <div class="out" id="s-out"></div>
+      <svg id="s-svg" viewBox="0 0 300 150" style="width:100%;background:var(--water-l);border-radius:10px"></svg>
+      <div class="trap"><b>Trampa</b>Doble radio ⇒ ×4 la velocidad. Doble viscosidad ⇒ ½. Para frenar: gotas pequeñas, densidades parecidas, fase externa viscosa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HLB -->
+<section class="sec" id="hlb">
+  <span class="tag">Módulo 4 · repaso clave</span>
+  <h2>HLB: el número que ordena a los tensioactivos</h2>
+  <p class="lead">Balance hidrófilo-lipófilo: qué tan “amigo del agua” es un tensioactivo. Alto ⇒ O/W. Bajo ⇒ W/O (Bancroft).</p>
+  <div class="scale" id="scale"><div class="pin" id="pin" style="left:0">0</div></div>
+  <div class="ranges" id="ranges"></div>
+
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><h3>1 · Davies: HLB de una molécula</h3>
+      <div class="tech"><b>Técnica</b><code>HLB = 7 + Σ(hidrofílicos) − 0,475·n(CH, CH₂, CH₃)</code></div>
+      <div class="chips" id="dv-pre"></div>
+      <div class="row"><div><label>Σ grupos hidrofílicos</label><input id="dv-h" type="number" step="0.1" value="38.7"></div><div><label>N.º de grupos CH/CH₂/CH₃</label><input id="dv-n" type="number" value="12"></div></div>
+      <div class="out" id="dv-out"></div>
+      <div class="trap"><b>Por confirmar</b>Cetiltrimetilamonio: en clase 4 + 11 = 15 grupos → 21,9 (pregúntale a la profesora si se cuentan los 16 carbonos).</div>
+    </div>
+    <div class="card"><h3>2 · Mezcla Tween 80 / Span 80</h3>
+      <div class="tech"><b>Técnica</b>Los HLB son aditivos: <code>HLB = f₁·HLB₁ + f₂·HLB₂</code></div>
+      <label>% Tween 80 (HLB 15,0): <b id="mx-l">30</b> % · resto Span 80 (HLB 4,3)</label><input id="mx" type="range" min="0" max="100" value="30">
+      <div class="out" id="mx-out"></div>
+      <div class="analogy"><b>Analogía</b>Mezclar café fuerte y leche: la proporción decide el sabor intermedio.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>3 · HLB requerido de la fase oleosa y gramos de Tween/Span</h3>
+    <p>Solo cuentan los componentes <b>grasos</b>. Edita los datos (cargado: ejercicio del banco).</p>
+    <table><thead><tr><th>Componente</th><th>g</th><th>HLB req. O/W</th><th>HLB req. W/O</th></tr></thead><tbody id="rq-body"></tbody></table>
+    <div class="row" style="margin-top:8px"><div><label>Emulsificante total (g)</label><input id="rq-e" type="number" value="3"></div><div><label>Tipo</label><select id="rq-t"><option value="ow">O/W</option><option value="wo">W/O</option></select></div><div style="flex:0 0 auto"><button id="rq-add" class="ghost">+ fila</button></div></div>
+    <div class="out" id="rq-out"></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>Tensioactivo</h3><p>Película <b>monomolecular</b>, fina, flexible y condensada. Baja γ. Iónicos: repulsión de cargas, sensibles a ácidos, bases y cationes.</p></div>
+    <div class="card"><h3>Hidrocoloide</h3><p>Película <b>polimolecular</b> protectora, ↑ viscosidad. Hidrosolubles, forman O/W. Goma arábiga, tragacanto, CMC, metilcelulosa, gelatina.</p></div>
+    <div class="card"><h3>Sólido finamente dividido</h3><p>Barrera multiparticular humectada por <b>ambas</b> fases. Ángulo de contacto ≈ 90°. No baja γ.</p></div>
+  </div>
+</section>
+
+<!-- ESTABILIDAD -->
+<section class="sec" id="estabilidad">
+  <span class="tag">Módulo 5 · Estabilidad física</span>
+  <h2>Cómo muere una emulsión</h2>
+  <p class="lead">Cinco cosas le pasan. Dale ▶ a cada una y fíjate en si es reversible.</p>
+  <div class="grid g3" id="st-cards"></div>
+  <div class="card" style="margin-top:16px"><h3>Ordénalas de reversible a irreversible</h3>
+    <p id="ord-help">Haz clic en el orden correcto: cremado → floculación → coalescencia.</p>
+    <div class="chips" id="ord-btns"></div><div class="out" id="ord-out">Tu orden: —</div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Qué mejora la estabilidad</h3><ul>
+      <li>Gotas más pequeñas (más emulsificante) y distribución estrecha.</li>
+      <li>↑ Viscosidad de la fase externa.</li>
+      <li>↑ Potencial zeta ⇒ <b>menos</b> floculación.</li>
+      <li>Densidades parecidas (Stokes).</li>
+      <li>Emulsificante a concentración adecuada (película rígida/elástica).</li></ul></div>
+    <div class="card"><h3>Datos que se evalúan</h3><ul>
+      <li>Mastersizer/Nanosizer: <b>dispersión</b> de luz láser (no reflexión).</li>
+      <li>Apariencia: diferencia de <b>índice de refracción</b> entre fases (parecido ⇒ translúcida).</li>
+      <li>Inyectables: gotas &lt; 2 µm (banco) / &lt; 500 nm USP &lt;729&gt;.</li>
+      <li>Maduración de Ostwald: gotas pequeñas alimentan a las grandes.</li>
+      <li>Iónicos: la adición de ácidos o bases fuertes puede <b>invertirlas</b>.</li></ul></div>
+  </div>
+</section>
+
+<!-- JABON -->
+<section class="sec" id="jabon">
+  <span class="tag">Módulo 5 · Cálculos del banco</span>
+  <h2>Jabón in situ, índice de acidez y ungüento hidrófilo</h2>
+  <div class="analogy"><b>Analogía</b>El emulsificante no viene en el frasco: lo “cocinas” mezclando un ácido graso (esteárico) con una base (NaOH, TEA, bórax). Ácido + base ⇒ jabón, y el jabón emulsiona.</div>
+  <div class="grid g3">
+    <div class="card"><h3>Vanishing cream · O/W</h3><p>Ácido esteárico 10–30 %, neutralizado 10–30 % con NaOH/KOH/TEA/morfolina; poliol 5–10 %; agua. <b>Sodio</b> = más consistencia; <b>potasio</b> = más fluida.</p></div>
+    <div class="card"><h3>Cold cream · W/O</h3><p>Cera de abejas 10–30 %, aceite mineral, <b>bórax</b>. El bórax libera NaOH ⇒ cerotato de sodio. <b>No combinar con glicerina</b> (ácido glicerobórico).</p></div>
+    <div class="card"><h3>Ungüento hidrófilo · O/W</h3><p>No es jabón in situ: <b>complejo hidrotrópico</b> (alcohol cetílico + lauril sulfato de sodio). 46 °C, enfriamiento lento. “Le cabe mucha agua”.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Álcali para jabón in situ</h3>
+      <div class="tech"><b>Técnica</b><code>mmol = g ácido saponificado × IA / 56</code> · reacción 1:1 · <code>mg = mmol × PM</code></div>
+      <div class="row"><div><label>Ácido esteárico total (g)</label><input id="al-g" type="number" value="20"></div><div><label>% saponificado</label><input id="al-p" type="number" value="20"></div><div><label>IA (mg KOH/g)</label><input id="al-ia" type="number" value="210"></div></div>
+      <div class="row"><div><label>Partes NaOH</label><input id="al-a" type="number" value="1"></div><div><label>Partes KOH</label><input id="al-b" type="number" value="0"></div><div><label>Partes TEA</label><input id="al-c" type="number" value="3"></div></div>
+      <div class="row"><div><label>PM TEA</label><input id="al-pt" type="number" value="150"></div></div>
+      <div class="out" id="al-out"></div>
+      <div class="chips"><button class="ghost" data-pre="20,20,210,1,0,3">Banco: 1:3 → opción B</button><button class="ghost" data-pre="20,30,210,1,1,1">1 : 1 : 1 (30 %)</button></div>
+      <p style="font-size:.85rem;color:var(--mute)">Por confirmar: PM de TEA 140 (diapositiva) o 149,2. Con 150 el banco da 1 687 mg.</p>
+    </div>
+    <div class="card"><h3>Bórax para cold cream</h3>
+      <div class="tech"><b>Técnica</b><code>m<sub>bórax</sub> = (g cera × IA / 56,1) × PM/2</code>. Equivalente = PM/2 porque libera 2 NaOH.</div>
+      <div class="row"><div><label>Cera de abejas (g)</label><input id="bx-g" type="number" value="15"></div><div><label>IA cera (18–24)</label><input id="bx-ia" type="number" value="20"></div><div><label>PM bórax·10H₂O</label><input id="bx-pm" type="number" value="381.4"></div></div>
+      <div class="out" id="bx-out"></div>
+      <h3 style="margin-top:18px">Índices</h3>
+      <ul><li><b>Acidez</b>: mg KOH para neutralizar ácidos <i>libres</i> de 1 g.</li><li><b>Saponificación</b>: mg KOH para neutralizar libres <i>e hidrolizar ésteres</i>.</li><li><b>Yodo</b>: insaturación; ↑ yodo ⇒ ↑ oxidación (antioxidante).</li></ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Funciones de los ingredientes (se repite en el parcial)</h3>
+    <table><thead><tr><th>Ingrediente</th><th>Función</th></tr></thead><tbody id="fn-body"></tbody></table></div>
+</section>
+
+<!-- SEMISOLIDOS -->
+<section class="sec" id="semisolidos">
+  <span class="tag">Módulo 6 · Semisólidos</span>
+  <h2>Las seis clases de bases para ungüentos</h2>
+  <div class="tech"><b>Truco de 10 segundos</b>¿Tiene agua? → ¿Se lava con agua? → ¿Acepta agua? (y ¿hay gotas o una red?)</div>
+  <div class="card"><table id="tb-bases"></table></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>🎯 Juego: ¿qué base es?</h3>
+      <p id="cl-q" style="font-weight:600"></p><div class="chips" id="cl-btns"></div><div id="cl-fb" class="why"></div>
+      <div class="stat"><span>Aciertos: <b id="cl-ok">0</b> / <b id="cl-tot">0</b></span></div></div>
+    <div class="card"><h3>Número de agua</h3>
+      <div class="tech"><b>Técnica</b>mL de agua que incorporan 100 g de base. <code>N = mL/g × 100</code>. No se usa en PEG (se disuelve).</div>
+      <div class="row"><div><label>Base (g)</label><input id="na-g" type="number" value="5"></div><div><label>Agua incorporada (mL)</label><input id="na-v" type="number" step="0.1" value="2.3"></div></div>
+      <div class="out" id="na-out"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>PEG: mezcla tu base hidromiscible</h3>
+    <div class="analogy"><b>Analogía</b>Mantequilla con aceite: más sólido, más duro; más líquido, más blanda.</div>
+    <div class="chips"><button class="ghost" data-peg="60,40,0">C1</button><button class="ghost" data-peg="60,0,40">C2</button><button class="ghost" data-peg="34,33,33">C3</button></div>
+    <div class="row"><div><label>PEG 200 (líquido): <b id="pg-a">60</b>%</label><input id="pg1" type="range" min="0" max="100" value="60"></div><div><label>PEG 1500 (semisólido): <b id="pg-b">40</b>%</label><input id="pg2" type="range" min="0" max="100" value="40"></div><div><label>PEG 4000 (sólido): <b id="pg-c">0</b>%</label><input id="pg3" type="range" min="0" max="100" value="0"></div></div>
+    <div class="bar" style="height:14px;margin-top:10px"><i id="pg-bar" style="background:var(--accent)"></i></div>
+    <div class="out" id="pg-out"></div></div>
+</section>
+
+<!-- GELES -->
+<section class="sec" id="geles">
+  <span class="tag">Módulo 6 · Geles</span>
+  <h2>Gel ≠ emulsión: red contra gotas</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Carbómero + TEA</h3>
+      <div class="tech"><b>Técnica</b>El carbómero es un polímero <b>ácido</b> enrollado. Al <b>neutralizar</b> (TEA, bórax) se ioniza y se desenrolla por repulsión de cargas: <b>gelifica</b>.</div>
+      <div class="analogy"><b>Analogía</b>Un resorte comprimido que se suelta cuando le das carga: ocupa todo el volumen y atrapa el agua.</div>
+      <label>pH: <b id="gl-ph">3</b> (TEA sube el pH)</label><input id="gl-r" type="range" min="3" max="9" step="0.1" value="3">
+      <svg id="gl-svg" viewBox="0 0 320 180" style="width:100%;background:var(--water-l);border-radius:10px"></svg>
+      <div class="out" id="gl-out"></div></div>
+    <div class="card"><h3>Hidrogel · organogel · emulsión</h3>
+      <table><thead><tr><th>Sistema</th><th>Estructura</th><th>¿Gotas?</th></tr></thead><tbody>
+        <tr><td>Emulsión</td><td>Gotas rodeadas de emulsificante</td><td>Sí</td></tr>
+        <tr><td>Hidrogel (carbómero, CMC)</td><td>Red hinchada en agua</td><td>No</td></tr>
+        <tr><td>Organogel (estearato de Al + vaselina)</td><td>Red de jabón metálico, sin agua</td><td>No</td></tr>
+        <tr><td>PEG / oleaginosa</td><td>Mezcla homogénea</td><td>No</td></tr></tbody></table>
+      <ul><li><b>Hinchamiento</b>: la red absorbe líquido y aumenta de volumen → forma el gel.</li><li><b>Sinéresis</b>: el gel exuda líquido al contraerse su red (inestabilidad).</li><li>Semisólidos: plásticos y <b>tixotrópicos</b> (η baja al untar, se recupera en reposo).</li><li>Propilenglicol: solo con fase externa <b>acuosa</b>. Donde hay agua: <b>preservantes</b>.</li></ul></div>
+  </div>
+</section>
+
+<!-- MOLECULAS -->
+<section class="sec" id="moleculas">
+  <span class="tag">Complemento · 3Dmol.js</span>
+  <h2>Moléculas en 3D: cabeza polar y cola grasa</h2>
+  <p class="lead">Gira con el mouse. Requiere internet (las estructuras se descargan de PubChem). Ver la forma explica por qué un tensioactivo se para en la interfase.</p>
+  <div class="chips" id="mol-btns"></div>
+  <div class="grid g2"><div class="card" style="padding:0"><div id="mol-view" style="height:340px;position:relative;border-radius:14px;overflow:hidden"></div></div>
+  <div class="card"><h3 id="mol-t"></h3><p id="mol-d"></p></div></div>
+</section>
+
+<!-- PRACTICA -->
+<section class="sec" id="practica">
+  <span class="tag">Banco de la profesora</span>
+  <h2>Quiz y tarjetas</h2>
+  <div class="row" style="align-items:center"><div class="bar"><i id="qz-bar"></i></div><div style="flex:0 0 auto"><b id="qz-sc">0 / 0</b></div><div style="flex:0 0 auto"><button id="qz-shuf" class="ghost">Mezclar</button></div></div>
+  <div id="quiz"></div>
+  <h3 style="margin-top:28px">Tarjetas de memoria (clic para voltear)</h3>
+  <div class="row"><div style="flex:0 0 auto"><button id="fc-prev" class="ghost">←</button></div><div><div class="fc" id="fc"><div><div class="f" id="fc-f"></div><div class="b" id="fc-b"></div></div></div></div><div style="flex:0 0 auto"><button id="fc-next">→</button></div></div>
+  <p style="text-align:center;color:var(--mute)" id="fc-n"></p>
+</section>
+
+<!-- REFERENCIA -->
+<section class="sec" id="referencia">
+  <span class="tag">Fuente completa</span>
+  <h2>Referencia completa</h2>
+  <p class="lead">Todo tu archivo de estudio, con buscador. Se renderiza en el navegador.</p>
+  <input id="ref-q" type="text" placeholder="Buscar en la referencia (ej. índice de acidez, Bancroft, bórax)…">
+  <div id="ref-res" class="why"></div>
+  <div class="card" style="margin-top:12px"><button id="ref-load">Cargar referencia (≈ 230 KB)</button><div id="refBody"></div></div>
+</section>
+</main>
+
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/scrollama/scrollama.min.js"></script>
+<script src="vendor/matter-js/matter.min.js"></script>
+<script src="vendor/3dmol/3Dmol-min.js"></script>
+<script src="vendor/marked/marked.umd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sims.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
