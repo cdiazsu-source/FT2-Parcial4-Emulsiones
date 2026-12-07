@@ -21,6 +21,7 @@
   <a href="#neutralizantes"><span>⚗️</span>TEA, bórax, NaOH…</a>
   <a href="#yodo"><span>🫒</span>Índice de yodo</a>
   <a href="#ejyodo"><span>📝</span>Ejercicios de yodo</a>
+  <a href="#reologia"><span>🌀</span>Reología</a>
   <a href="#semisolidos"><span>🧴</span>Semisólidos</a>
   <a href="#geles"><span>🕸️</span>Geles</a>
   <a href="#moleculas"><span>🔬</span>Moléculas 3D</a>
@@ -513,6 +514,108 @@ Na₂B₄O₇·10H₂O  ⇒  2 NaOH + 4 H₃BO₃ (neto)  ⇒  equivalente = PM 
   <div id="exy-list" class="grid" style="margin-top:14px"></div>
 </section>
 
+<!-- REOLOGIA -->
+<section class="sec" id="reologia">
+  <span class="tag">Reología · cómo fluye un producto</span>
+  <h2>Comportamiento reológico: newtoniano, pseudoplástico, plástico, dilatante y tixotropía</h2>
+  <p class="lead">La <b>reología</b> estudia cómo fluye (o no fluye) un producto cuando le aplicas fuerza: al agitarlo, bombearlo, sacarlo del tubo o untarlo en la piel. Es lo que decide si una pomada «escurre del tubo» o si una emulsión se separa en el estante. Aquí vas a <b>ver</b> cada comportamiento moviendo los controles.</p>
+
+  <div class="grid g2">
+    <div class="card"><h3>1 · Tres conceptos que debes tener claros</h3>
+      <div class="analogy"><b>Analogía</b>Imagina un mazo de cartas sobre la mesa. Si empujas la carta de arriba, las de abajo se deslizan una sobre otra. <b>Cizalla</b> = ese deslizamiento de capas. El <b>esfuerzo (τ)</b> es cuánto empujas; la <b>velocidad de cizalla (γ̇)</b> es qué tan rápido se deslizan las cartas; la <b>viscosidad (η)</b> es qué tanto «se resiste» el mazo (mazo pegajoso = alta viscosidad).</div>
+      <div class="tech"><b>Técnica</b>Ley de Newton de la viscosidad: <code>τ = η · γ̇</code>. Si η es constante el fluido es <b>newtoniano</b> (agua, glicerina, aceite mineral). Los demás se llaman <b>no newtonianos</b>: su viscosidad cambia con γ̇ (o con el tiempo). Cuando η cambia se habla de <b>viscosidad aparente</b>: <code>η<sub>ap</sub> = τ / γ̇</code>.</div>
+      <div class="terms" data-t="newton,eta_ap" data-titles="1"></div>
+      <div class="tech"><b>Modelo general (Herschel-Bulkley)</b>Casi todos los comportamientos de abajo salen de una sola ecuación: <code>τ = τ₀ + K · γ̇ⁿ</code>. Solo cambian <b>n</b> y <b>τ₀</b>.</div>
+      <div class="terms" data-t="hb" data-titles="1"></div>
+    </div>
+    <div class="card"><h3>2 · Los cinco comportamientos (resumen)</h3>
+      <table class="cmp">
+        <thead><tr><th>Tipo</th><th>n y τ₀</th><th>Qué le pasa a la viscosidad al agitar</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td><b>Newtoniano</b></td><td>n = 1, τ₀ = 0</td><td>No cambia</td><td>Agua, glicerina, aceite mineral</td></tr>
+          <tr><td><b>Pseudoplástico</b></td><td>n &lt; 1, τ₀ = 0</td><td>Baja (se afina)</td><td>Geles de carbómero, soluciones de polímero</td></tr>
+          <tr><td><b>Dilatante</b></td><td>n &gt; 1, τ₀ = 0</td><td>Sube (se endurece)</td><td>Almidón de maíz concentrado en agua</td></tr>
+          <tr><td><b>Plástico (Bingham)</b></td><td>n = 1, τ₀ &gt; 0</td><td>No fluye hasta superar τ₀; luego fluye como newtoniano</td><td>Algunas pastas y suspensiones</td></tr>
+          <tr><td><b>Plástico pseudoplástico</b></td><td>n &lt; 1, τ₀ &gt; 0</td><td>No fluye hasta τ₀; luego se afina</td><td>Pomadas, cremas, pasta dental, kétchup</td></tr>
+        </tbody>
+      </table>
+      <div class="trap"><b>Trampa</b>«Pseudoplástico» y «tixotrópico» <u>no son lo mismo</u>. Pseudoplástico = la viscosidad depende de <b>cuánto</b> agitas. Tixotrópico = además depende de <b>cuánto tiempo</b> agitas y de cuánto <b>reposas</b> después.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>3 · Simulador: elige un comportamiento y mueve la velocidad de cizalla</h3>
+    <div class="chips" id="rh-pre"></div>
+    <div class="grid g2" style="margin-top:8px">
+      <div>
+        <svg id="rh-micro" viewBox="0 0 320 200" style="width:100%;background:#f5f8ff;border-radius:10px"></svg>
+        <p id="rh-txt" style="font-size:.9rem;margin:8px 0 0"></p>
+      </div>
+      <div>
+        <div class="row">
+          <div><label>Velocidad de cizalla γ̇ (s⁻¹)</label><input id="rh-g" type="range" min="0" max="100" value="30"><b id="rh-gv">30</b></div>
+        </div>
+        <div class="row">
+          <div><label>n (índice de flujo, adim.)</label><input id="rh-n" type="range" min="0.2" max="1.8" step="0.05" value="0.5"><b id="rh-nv">0,50</b></div>
+          <div><label>τ₀ (esfuerzo de cedencia, Pa)</label><input id="rh-t0" type="range" min="0" max="40" step="1" value="0"><b id="rh-t0v">0</b></div>
+          <div><label>K (consistencia, Pa·sⁿ)</label><input id="rh-k" type="range" min="0.5" max="10" step="0.5" value="2"><b id="rh-kv">2,0</b></div>
+        </div>
+        <div class="out" id="rh-ro"></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:8px"><svg id="rh-c1" viewBox="0 0 320 220" style="width:100%;background:#fff;border:1px solid #dde;border-radius:10px"></svg><svg id="rh-c2" viewBox="0 0 320 220" style="width:100%;background:#fff;border:1px solid #dde;border-radius:10px"></svg></div>
+    <p style="font-size:.88rem;margin-top:6px"><b>Cómo leer las gráficas:</b> a la izquierda el <b>reograma</b> (esfuerzo vs velocidad de cizalla): una recta que sale del origen = newtoniano; curva que se achata = pseudoplástico; curva que se empina = dilatante; recta que no sale del origen (corta el eje en τ₀) = plástico. A la derecha, la viscosidad aparente: baja con la cizalla en pseudoplásticos, sube en dilatantes y es horizontal en newtonianos.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>4 · Tixotropía: la viscosidad que depende del <i>tiempo</i></h3>
+    <div class="analogy"><b>Analogía</b>Un yogur o una gelatina: en el vaso está firme. Lo agitas con la cuchara y se vuelve líquido. Lo dejas quieto un rato y vuelve a cuajar. Esa red que se rompe al agitar y se rearma en reposo es lo que hay detrás de la tixotropía.</div>
+    <div class="tech"><b>Técnica</b>Tixotropía = disminución <b>reversible y dependiente del tiempo</b> de la viscosidad bajo cizalla constante, con recuperación gradual en reposo. En un reograma ida y vuelta (γ̇ sube y luego baja) la curva de bajada queda <u>por debajo</u> de la de subida: aparece un <b>bucle de histéresis</b> cuya área (Pa·s⁻¹ = W/m³) mide la energía gastada en romper la estructura.</div>
+    <div class="terms" data-t="thixo" data-titles="1"></div>
+    <div class="grid g2" style="margin-top:8px">
+      <div>
+        <div class="row"><div style="flex:0 0 auto"><button id="th-shear">🌀 Agitar (cizalla alta)</button></div><div style="flex:0 0 auto"><button id="th-rest" class="ghost">😴 Reposo</button></div><div style="flex:0 0 auto"><button id="th-rs" class="ghost">Reiniciar</button></div></div>
+        <svg id="th-c" viewBox="0 0 320 220" style="width:100%;background:#fff;border:1px solid #dde;border-radius:10px;margin-top:8px"></svg>
+        <p id="th-txt" style="font-size:.9rem;margin:6px 0 0"></p>
+      </div>
+      <div>
+        <div class="row"><div style="flex:0 0 auto"><button id="th-loop">📈 Barrido de cizalla 0 → 100 → 0</button></div></div>
+        <svg id="th-h" viewBox="0 0 320 220" style="width:100%;background:#fff;border:1px solid #dde;border-radius:10px;margin-top:8px"></svg>
+        <p id="th-htxt" style="font-size:.9rem;margin:6px 0 0">Pulsa el botón: la curva de subida (azul) y la de bajada (naranja) no coinciden. Ese bucle es la firma de la tixotropía.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>5 · Por qué importa en farmacia</h3>
+      <ul>
+        <li><b>Pomadas y cremas (semisólidos):</b> plásticas y tixotrópicas. En el tubo quedan quietas (τ₀ alto, no escurren); al untarlas superan τ₀ y se afinan (pseudoplásticas); en reposo recuperan consistencia.</li>
+        <li><b>Emulsiones:</b> en la ley de Stokes (<code>v = 2r²Δρ·g / 9η</code>) la viscosidad está en el denominador. Un producto que en reposo tiene η alta frena el cremado y, al agitar, η baja y se vierte fácil.</li>
+        <li><b>Geles de carbómero:</b> pseudoplásticos: espesos en el frasco, fluidos al presionarlos.</li>
+        <li><b>Suspensiones:</b> los espesantes tixotrópicos (bentonita, goma xantana) mantienen suspendido el sólido en reposo y se vierten al agitar.</li>
+        <li><b>Dilatantes:</b> son un riesgo en suspensiones muy concentradas, porque al mezclar o bombear rápido se «atoran».</li>
+      </ul></div>
+    <div class="card"><h3>6 · Cómo reconocerlos en el parcial</h3>
+      <table class="cmp"><thead><tr><th>Si el enunciado dice…</th><th>Piensa en…</th></tr></thead><tbody>
+        <tr><td>«viscosidad constante», «agua», «glicerina»</td><td>Newtoniano</td></tr>
+        <tr><td>«se afina al agitar / untar», «baja η al subir γ̇»</td><td>Pseudoplástico</td></tr>
+        <tr><td>«se endurece al agitar rápido»</td><td>Dilatante</td></tr>
+        <tr><td>«no fluye hasta aplicar cierta fuerza», «esfuerzo de cedencia»</td><td>Plástico</td></tr>
+        <tr><td>«se licúa al agitar y recupera al reposar»</td><td>Tixotrópico (dependiente del tiempo)</td></tr>
+        <tr><td>«no escurre del tubo pero se unta fácil»</td><td>Plástico + pseudoplástico (+ tixotrópico)</td></tr>
+        <tr><td>«se espesa con el tiempo de agitación»</td><td>Antitixotropía / reopexia (rara)</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="card" style="margin-top:16px"><h3>7 · Calculadora reológica (con pasos y unidades)</h3>
+    <div class="row">
+      <div><label>K (Pa·sⁿ)</label><input id="rc-k" type="number" step="0.1" value="2"></div>
+      <div><label>n (adim.)</label><input id="rc-n" type="number" step="0.05" value="0.5"></div>
+      <div><label>τ₀ (Pa)</label><input id="rc-t0" type="number" step="1" value="0"></div>
+      <div><label>γ̇ (s⁻¹)</label><input id="rc-g" type="number" step="1" value="25"></div>
+    </div>
+    <div class="steps" id="rc-out"></div>
+  </div>
+</section>
+
 <!-- SEMISOLIDOS -->
 <section class="sec" id="semisolidos">
   <span class="tag">Módulo 6 · Semisólidos</span>
@@ -597,11 +700,13 @@ Na₂B₄O₇·10H₂O  ⇒  2 NaOH + 4 H₃BO₃ (neto)  ⇒  equivalente = PM 
 <script src="vendor/marked/marked.umd.js"></script>
 <script src="js/data.js"></script>
 <script src="js/quiz-extra.js"></script>
+<script src="js/reologia-data.js"></script>
 <script src="js/sims.js"></script>
 <script src="js/app.js"></script>
 <script src="js/hlbreq.js"></script>
 <script src="js/yodo.js"></script>
 <script src="js/ejercicios.js"></script>
 <script src="js/ejercicios-yodo.js"></script>
+<script src="js/reologia.js"></script>
 </body>
 </html>
